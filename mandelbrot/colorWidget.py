@@ -175,8 +175,9 @@ class colorWidget( QWidget):
         gridLayout.addLayout( hLayout, row, col, 1, 2)
         hLayout = QHBoxLayout()
         #
-        # rotate the color map continuously
+        # rotate the color map continuously contained in colorWidget_00002.py 
         #
+        """
         hLayout.addWidget( QLabel( "Continuously rotate CMAP by"))
         #
         # rotate by steps
@@ -216,6 +217,7 @@ class colorWidget( QWidget):
         col = 1
         gridLayout.addLayout( hLayout, row, col)
         hLayout = QHBoxLayout()
+        """
         # Linie ins GridLayout einfügen (z. B. in Zeile 1, Spalte 0, über 2 Spalten)
         row += 1
         line = QFrame()
@@ -305,10 +307,11 @@ class colorWidget( QWidget):
         self.shadedCb.setChecked( self.colorPars.shaded == "True")
         self.shadedCb.setToolTip( "Enable shading")
         self.shadedCb.clicked.connect( self.cb_shaded)
-        row += 1
-        col = 0
-        gridLayout.addWidget( self.shadedCb, row, col)
-        hLayout = QHBoxLayout()
+        #row += 1
+        #col = 0
+        hLayout.addWidget( self.shadedCb) 
+        #gridLayout.addWidget( self.shadedCb, row, col)
+        #hLayout = QHBoxLayout()
         #
         # vert_exag
         #
@@ -347,7 +350,7 @@ class colorWidget( QWidget):
             self.azDegCombo.addItem( str( elm))
         self.azDegCombo.setCurrentIndex( 0)
         self.azDegCombo.activated.connect( self.cb_azDegCombo )
-        hLayout.addWidget( QLabel( 'azDegree'))
+        hLayout.addWidget( QLabel( 'azDeg'))
         hLayout.addWidget( self.azDegCombo)
         #
         # altDeg
@@ -358,7 +361,7 @@ class colorWidget( QWidget):
             self.altDegCombo.addItem( str( elm))
         self.altDegCombo.setCurrentIndex( 0)
         self.altDegCombo.activated.connect( self.cb_altDegCombo )
-        hLayout.addWidget( QLabel( 'altDegree'))
+        hLayout.addWidget( QLabel( 'altDeg'))
         hLayout.addWidget( self.altDegCombo)
         hLayout.addStretch()
         col = 1
@@ -406,8 +409,10 @@ class colorWidget( QWidget):
         if self.busy:
             return
 
+        #print( "%s.cb_cmapRotateSlider: colorIndex %d" % ( self.name, colorIndex))
         self.busy = True
         self.cmapRotateSliderLbl.setText( "C-Index: %-4d" % colorIndex)
+        self.app.processEvents()
         self.colorPars.rotateColorMapIndex = colorIndex
         self.colorPars.colorPhase = float( colorIndex)/utils.CMAP_MAX
         self.setColor.emit()
@@ -428,6 +433,7 @@ class colorWidget( QWidget):
         self.redisplay.emit()
         return
 
+    """
     @pyqtSlot()
     def rotateColorsContinuously( self):
         self.isRotating = True
@@ -436,7 +442,8 @@ class colorWidget( QWidget):
         self.logWidget.emit( "rotate: started rotating at %d" % 
                                ( colorIndexOld))
         self.app.processEvents()
-        self.parent.engine.calcMandelbrotSet( display = False)
+        
+        #+++self.parent.engine.calcMandelbrotSet( display = False)
 
         while True:
             time.sleep( self.colorPars.rotateWaitTime)
@@ -449,7 +456,7 @@ class colorWidget( QWidget):
                 colorIndex = 0
             if colorIndex < 0:
                 colorIndex = utils.CMAP_MAX - 1
-            self.cmapRotateSlider.setValue( colorIndex)
+            self.cmapRotateSlider.setValue( int( colorIndex))
             if self.parent.stopRequested:
                 self.parent.stopRequested = False
                 self.colorRotateExecPb.setStyleSheet("background-color:%s" %
@@ -472,7 +479,7 @@ class colorWidget( QWidget):
 
         self.rotateColorsContinuously()
         return
-    
+    """    
     @pyqtSlot( bool)
     def cb_reversed( self, i):
         if i:
@@ -606,10 +613,10 @@ class colorWidget( QWidget):
 
         self.cyclicCb.setChecked( self.colorPars.flagCyclic == "True")
 
-        self.colorRotateCombo.setCurrentIndex( 
-            utils.findCurrentIndex( self.colorPars.colorRotateValue, utils.COLORROTATE_VALUES))
-
+        #self.colorRotateCombo.setCurrentIndex( 
+        #    utils.findCurrentIndex( self.colorPars.colorRotateValue, utils.COLORROTATE_VALUES))
         self.cmapRotateSlider.setValue( self.colorPars.rotateColorMapIndex)
+        self.cmapRotateSliderLbl.setText( "C-Index: %-4d" % self.cmapRotateSlider.value())
 
         if self.smoothModeCombo is not None:
             self.smoothModeCombo.setCurrentIndex( 

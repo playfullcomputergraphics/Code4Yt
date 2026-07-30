@@ -85,12 +85,27 @@ class ViewerShell(QWidget):
             self.pg.setResetMarkerColor( color)
         else:
             self.mpl.setResetMarkerColor( color)
+        return 
 
-    def setResetMarker(self):
+    def setResetMarkerText(self, text):
         if self.current == "pg":
-            self.pg.setResetMarker()
+            self.pg.setResetMarkerText( text)
         else:
-            self.mpl.setResetMarker()
+            self.mpl.setResetMarkerText( text)
+        return 
+
+    def setResetMarker(self, x = None, y = None, text = None, color = None):
+
+        if color is not None:
+            self.setResetMarkerColor( color)
+
+        if text is not None: 
+            self.setResetMarkerText( text)
+            
+        if self.current == "pg":
+            self.pg.setResetMarker( x, y)
+        else:
+            self.mpl.setResetMarker( x, y)
 
     def clearResetMarker(self):
         if self.current == "pg":
@@ -132,4 +147,4 @@ class ViewerShell(QWidget):
             self.pg.connectOnMouseMoved( flag)
             
         return 
-            
+

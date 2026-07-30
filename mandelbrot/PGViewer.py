@@ -113,7 +113,7 @@ from scipy.ndimage import gaussian_filter
 METADATA_MEMBERS = [
     'vmin', 'vmax', 'colorMapName', 'colorPhase', 'flagCyclic', 'flagReversed', 
     'rotateColorMapIndex', 'norm', 'normPar', 'shaded', 'blackFixed', 'smooth',
-    'altDeg', 'azDeg', 'vert_exag', 'blendMode', 'debugColoring', 
+    'altDeg', 'azDeg', 'vert_exag', 'blendMode', 
     ]
 #
 # beware of typos, check whether a member is in the list of known members
@@ -121,7 +121,7 @@ METADATA_MEMBERS = [
 VIEWER_Attrs = METADATA_MEMBERS + \
     [ 'app', 'hud', 'view', 'plot', 'viewBox', 'img', 'lut', 'autoLevels',
       'resetMarker', 'polyLine', 'idxmap', 'parent', 'name', 
-      'rotateWaitTime', 'colorRotateValue', 'colorPars', 
+      'rotateWaitTime', 'colorRotateValue', 'colorPars', 'textTitle', 
       'xmin', 'xmax', 'ymin', 'ymax', 'H', 'W', 'idxmaxp', 
      ]
 
@@ -206,6 +206,8 @@ class Viewer(QWidget):
         self.setDefaults()
 
         self.setColor()
+
+        self.prepareTitle()
         #
         # make sure MBS_ATTR is not polluted
         # +++
@@ -238,7 +240,6 @@ class Viewer(QWidget):
     
     def initMembers( self):
 
-        self.debugColoring = False
         self.resetMarker = None
         self.polyLine = None
         self.xmin = None
@@ -366,7 +367,22 @@ class Viewer(QWidget):
             return 
 
         return 
-        
+
+    def prepareTitle( self):
+        self.textTitle = QLabel(self)
+        self.textTitle.setStyleSheet("""
+            QLabel { color: white;
+                     font-family: Consolas, monospace;
+                     border :1px solid white;
+                     padding :6px;
+                     font-size: 12pt;}
+        """)
+        self.textTitle.move( 15, 10)
+        self.textTitle.setText( 'z(n+1) = z(n)**2 + c, z(0) = 0') 
+        self.textTitle.adjustSize()
+        self.textTitle.show()
+        return 
+
     def prepareHUD( self):
         self.hud = QLabel(self)
         self.hud.setStyleSheet("""
@@ -635,7 +651,7 @@ class Viewer(QWidget):
         self.setColor()
         return
         
-    def debugColoring( self, M):
+    def debugColoringKKKKK( self, M):
 
         # Create window and plots only once
         if self.parent.parent.winDebugColoring is None:
@@ -820,10 +836,6 @@ class Viewer(QWidget):
         self.updateImage( img) 
         return
 
-    def setDebugColoring( self, temp):
-        self.debugColoring = temp
-        return
-    
     # ------------------------------------------------------------
     # Update image (fast path)
     # ------------------------------------------------------------
@@ -861,9 +873,6 @@ class Viewer(QWidget):
 
             return
         
-        if self.debugColoring == "True":
-            self.debugColoring( M)
-
         #self.parent.parent.deltaLbl.setText( "Delta: %.2e" % (self.parent.parent.deltaM))
         if hasattr( self.parent.parent, "deltaM"):
             self.deltaLbl.emit( "Delta: %.2e" % (self.parent.parent.deltaM))
@@ -986,15 +995,23 @@ class Viewer(QWidget):
     #
     def clearResetMarker(self):
         if self.resetMarker is not None:
-            self.viewBox.removeItem(self.resetMarker)
-            self.resetMarker = None
+            #self.viewBox.removeItem(self.resetMarker)
+            #self.resetMarker = None
+            self.resetMarker.setText( '')
         return
     
-    def setResetMarker( self):
-        x = self.parent.parent.cxM 
-        y = self.parent.parent.cyM
-        
-        if self.parent.parent.deltaM < 2: 
+    def setResetMarker( self, x = None, y = None):
+
+        flag = False
+        if x is None: 
+            x = self.parent.parent.cxM 
+            y = self.parent.parent.cyM
+        else:
+            x = x
+            y = y
+            flag = True
+
+        if flag or self.parent.parent.deltaM < 2:
             if self.resetMarker is None:
                 self.resetMarker = pg.TextItem( "+", color='w', anchor=(0.5, 0.5))
                 self.resetMarker.setZValue(10)
@@ -1019,6 +1036,11 @@ class Viewer(QWidget):
         #print( "%s.setResetMarkerColor: %s" % ( self.name, rmColor))
         if self.resetMarker is not None:
             self.resetMarker.setColor( rmColor)
+        return 
+
+    def setResetMarkerText( self, text):
+        #print( "%s.setResetMarkerText: %s" % ( self.name, text))
+        self.resetMarker.setText( text)
         return 
     
 class SpiralDebugView( QWidget):

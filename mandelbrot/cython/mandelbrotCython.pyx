@@ -55,7 +55,10 @@ cdef void mandel_row(int i,
 
 def compute_mandelbrot( int width, int height, double xmin, double xmax,
                         double ymin, double ymax, int max_iter, double horizon):
-
+    """
+    cython code to calculate the mandelbrot set. Uses prange() to
+    parallelize computation. 
+    """
     cdef double[:, :] zAbs = np.zeros((height, width), dtype=np.float64)
     cdef int[:, :] image = np.zeros((height, width), dtype=np.int32)
 
@@ -66,6 +69,17 @@ def compute_mandelbrot( int width, int height, double xmin, double xmax,
     cdef int i
     cdef double y
 
+    """
+    prange() has strict rules. It only works when:
+
+      - The loop body has no Python interaction
+      - All variables inside the loop are local C variables
+      - No Python objects are created or mutated inside the loop
+      - Data are passed via typed memoryviews
+      - The compiler can prove that iterations are independent
+
+    This is why mandel_row() is needed
+    """
     with nogil:
         for i in prange(height, schedule='static'):
             y = ymin + dy * i

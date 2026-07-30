@@ -41,7 +41,7 @@ import mandelbrot
 import utils
 
 DU_DEFAULT = 0.16
-SLIDER_WIDTH = 400
+SLIDER_WIDTH = 250
 FEED_MIN = 0.0
 FEED_MAX = 0.1
 KILL_MIN = 0.0
@@ -74,25 +74,30 @@ DynOp_Attrs = METADATA_MEMBERS + \
       'presetRDCombo', 'presetSSCombo', 'scaleSpaceLbl', 
       'wOutputCombo', "dtCombo", "dt", "wOutput", "U_in", "V_in",
       'forever', 'foreverCb', 'iteratedLbl', 'wCentral', 'useMPL', 
-      'stopRequested', 'dataMandelbrotSet', 'app', 'debugColoring',
+      'stopRequested', 'dataMandelbrotSet', 'app', 
       'deltaLbl', 'mode', 'viewerMain', 'colorWidget', 'allColorsMenu', 'flagsMenu',
       'showDiffAction', 'colorsMenu', 'showDiff', 'backgroundColor', 
       'worker', 'thread', 'name', 'runStopPb',
-      'lastImage', 'duLbl', 'dvLbl', 'duLineEdit', 'repeatPtr', 
-      'dvLineEdit', 'duPushButton', 'dvPushButton', 'scaleDuDvCombo',
+      'lastImage', 'repeatPtr', 
+      'scaleDuDvCombo',
       'ratioDuDvCombo', 'placesWidget', 'widthDynOpCombo', 'screen',
       'sizeDynOpCombo', 'sizeDynOp', 'figSizeLarge', 'figSizeBig',
       'figSizeMedium', 'figSizeSmall', 'figSize', 'dataPtr',
       'switchPb', 'modeOperation', 'colorPars', 'lastReadLbl',
       'redisplayAction', 'clearScreenAction', 'geometryAction',
       'vLayout', 'icon', 'colorContainer', 'colorLayout',
-      'lastFileRead', 'version', 'winDebugColoring', 'viewerDebugColoring',
-      'debugColoringAction', 'operatorFunction', 
+      'lastFileRead', 'version', 
+      'operatorFunction', 
      ]
 
-OPERATOR_VALUES = [ 'AntiDiffusionPython', 'GrayScott', 'GrayScottPython',
-                    'AntiDiffusionV1', 'AntiDiffusionV2', 
-                    'Shock', 'ShockOsherRudin'] 
+OPERATOR_VALUES = [ #'AntiDiffusionPython',
+                    'GrayScott',
+                    #'GrayScottPython',
+                    'AntiDiffusionV1',
+                    'AntiDiffusionV2', 
+                    #'Shock',
+                    #'ShockOsherRudin'
+                   ] 
 
 U_INIT_VALUES = [ "Ones", "MBS", "Squares3"]
 V_INIT_VALUES = [ "Ones", "MicroSeed", "MicroSeed3",
@@ -108,8 +113,7 @@ DT_VALUES = [ 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1
 class operatorWidget( QMainWindow):
 
     #invokeOpFunc = pyqtSignal()
-    frameReady = pyqtSignal(np.ndarray)
-    setDebugColoring = pyqtSignal( bool)
+    frameReady = pyqtSignal(np.ndarray, str)
 
     testSignal = pyqtSignal()
     def keyPressEvent(self, event: QKeyEvent):
@@ -123,9 +127,9 @@ class operatorWidget( QMainWindow):
         #QWidget.__init__(self, parent, Qt.WindowStaysOnTopHint)
 
         if useMPL: 
-            self.setWindowTitle("Dynamic Operator (MPL)")
+            self.setWindowTitle("Dynamic Operators (MPL)")
         else: 
-            self.setWindowTitle("Dynamic Operator (PG)")
+            self.setWindowTitle("Dynamic Operators (PG)")
         self.name = "DynOp"
         self.app = app
         self.parent = parent
@@ -135,7 +139,6 @@ class operatorWidget( QMainWindow):
         self.modeOperation = modeOperation # e.g. 'demo'
         self.useMPL = useMPL
 
-        self.debugColoring = "False"
         self.deltaLbl = None
         
         self.viewerMain = None
@@ -161,18 +164,13 @@ class operatorWidget( QMainWindow):
                                                   app = self.app, 
                                                   title = "DynOp", 
                                                   colorPars = self.colorPars)
-            self.viewerDebugColoring = Shells.ViewerShell( parent = self,
-                                                           app = self.app,
-                                                           title = "Coloring",
-                                                           colorPars = self.colorPars)
-            self.setDebugColoring.connect( self.viewerMain.setDebugColoring)
             self.screen = self.app.primaryScreen()
             temp = int( self.screen.size().height()*0.85)
             self.figSizeLarge = ( temp, temp)
             self.figSizeBig = ( int( temp*0.8), int( temp*0.8))
-            self.figSizeMedium = ( int( temp*0.6), int( temp*0.6))
+            self.figSizeMedium = ( int( temp*0.55), int( temp*0.55))
             self.figSizeSmall = ( int( temp*0.4), int( temp*0.4))
-            self.figSize = self.figSizeLarge
+            self.figSize = self.figSizeMedium
             #self.viewerMain.resize( self.figSize[0], self.figSize[1])
             self.viewerMain.setGeometry( 50, 50, self.figSize[0], self.figSize[1])
             self.viewerMain.setWindowFlags(Qt.Window)
@@ -182,13 +180,13 @@ class operatorWidget( QMainWindow):
             self.colorWidget.setColor.connect( self.viewerMain.setColor)
             #self.colorWidget.calcMBS.connect( self.engine.calcMandelbrotSet)
             self.colorWidget.redisplay.connect( self.redisplay)
-            self.viewerMain.coloringOutput.connect( self.viewerDebugColoring.mpl.createDebugColoringOutput)
             
             self.dataPtr = self
             self.repeatPtr = None
         else: 
             self.dataPtr = self.parent
-            V_INIT_VALUES.append( 'MBS') 
+            if 'MBS' not in V_INIT_VALUES: 
+                V_INIT_VALUES.append( 'MBS') 
             self.repeatPtr = self.parent.cb_repeat
             self.colorWidget = self.parent.colorWidget
             self.viewerMain = self.parent.viewerMain
@@ -211,7 +209,7 @@ class operatorWidget( QMainWindow):
         self.viewerFk.decrFeedRate.connect( self.cb_decrFeedRate) 
         self.viewerFk.incrKillRate.connect( self.cb_incrKillRate) 
         self.viewerFk.decrKillRate.connect( self.cb_decrKillRate) 
-        self.viewerFk.labelFk.clicked.connect( self.cb_FkEvent)
+        self.viewerFk.labelFk.clickedImageLabel.connect( self.cb_FkEvent)
         self.viewerFk.hide()
 
         self.placesWidget = None
@@ -273,7 +271,6 @@ class operatorWidget( QMainWindow):
     def initMembers( self): 
 
         self.operatorFunction = None 
-        self.winDebugColoring = None
         self.thread = None
         self.lastReadLbl = None
         self.iterationsMaxSliderLbl = None
@@ -283,17 +280,18 @@ class operatorWidget( QMainWindow):
         self.worker = None
         self.scaleDuDvCombo = None
         self.ratioDuDvCombo = None
-        
         self.sizeDynOpCombo = None
         self.sizeDynOp = utils.SIZE_VALUES[0]
         self.feedRateLbl = None
         self.killRateLbl = None
-        self.duLbl = None
-        self.dvLbl = None
+        #self.duLbl = None
+        #self.dvLbl = None
         self.widthDynOpCombo = None
         
         self.scaleDuDv = utils.SCALEDUDV_VALUES[0]
-        self.ratioDuDv = utils.RATIODUDV_VALUES[0]
+        #self.ratioDuDv = utils.RATIODUDV_VALUES[0]
+        self.ratioDuDv = 2 # like 0.16 and 0.08
+        
         
         self.lastImage = None
         self.widthDynOp = utils.WIDTH_VALUES[0]
@@ -362,13 +360,17 @@ class operatorWidget( QMainWindow):
             self.feedRateLbl.setText( "F: %6.4f" % self.feedRate)
         if self.killRateLbl is not None: 
             self.killRateLbl.setText( "k: %6.4f" % self.killRate)
+            
+        """
         if self.duLbl is not None: 
             self.duLbl.setText( "Du: %6.4f" % self.du)
         if self.dvLbl is not None: 
             self.dvLbl.setText( "Dv: %6.4f" % self.dv)
+        """
         if self.scaleDuDvCombo is not None:
             self.scaleDuDvCombo.setCurrentIndex(
             utils.findCurrentIndex( self.scaleDuDv, utils.SCALEDUDV_VALUES))
+        """
         try: 
             if self.ratioDuDvCombo is not None:
                 self.ratioDuDvCombo.setCurrentIndex(
@@ -378,7 +380,7 @@ class operatorWidget( QMainWindow):
             if self.ratioDuDvCombo is not None:
                 self.ratioDuDvCombo.setCurrentIndex(
                     utils.findCurrentIndex( self.ratioDuDv, utils.RATIODUDV_VALUES))
-        
+        """
         if self.sigmaSlider is not None: 
             self.sigmaSlider.setValue( int( self.sigma*10))
         if self.alphaSlider is not None: 
@@ -517,14 +519,6 @@ class operatorWidget( QMainWindow):
         self.showDiffAction.setChecked( self.showDiff == "True")
         self.flagsMenu.addAction( self.showDiffAction)
         #
-        # debugColoring
-        #
-        self.debugColoringAction = QAction('DebugColoring', self, checkable = True) 
-        self.debugColoringAction.triggered.connect( self.cb_debugColoring)
-        self.debugColoringAction.setStatusTip( "Enable debugColoring mode")
-        self.debugColoringAction.setChecked( self.debugColoring == "True")
-        self.flagsMenu.addAction( self.debugColoringAction)
-        #
         # help
         #
         self.menuBarRight = QMenuBar( self.menuBar)
@@ -569,7 +563,7 @@ class operatorWidget( QMainWindow):
         # openPar
         #
         openPar = QPushButton("F/k-Map")
-        openPar.setToolTip( "Open a feedRate/killRate map.\nProvided by Robert Munafo, https://www.mrob.com/pub/comp/xmorphia, \nlicence:  Creative Commons Attribution-NonCommercial 4.0 International License")
+        openPar.setToolTip( "Open a feedRate/killRate map.\nBy courtesy of Robert Munafo, https://www.mrob.com/pub/comp/xmorphia, \nCreative Commons Attribution-NonCommercial 4.0 International License")
         openPar.clicked.connect( self.cb_FkMap)       
         self.statusBar.addWidget( openPar)
         #
@@ -691,7 +685,7 @@ class operatorWidget( QMainWindow):
         # V Initialization
         #
         self.vInitCombo = QComboBox()
-        self.vInitCombo.setToolTip( "What is V")
+        self.vInitCombo.setToolTip( "The distribution of the inhibitor")
         for elm in V_INIT_VALUES:
             self.vInitCombo.addItem( str( elm))
         self.vInitCombo.setCurrentIndex(
@@ -759,7 +753,7 @@ class operatorWidget( QMainWindow):
         self.iterationsMaxSlider.sliderReleased.connect( self.cb_iterSliderReleased)
         self.iterationsMaxSlider.setMinimum( 0) 
         self.iterationsMaxSlider.setMaximum( 500)
-        self.iterationsMaxSlider.setFixedWidth( SLIDER_WIDTH)
+        self.iterationsMaxSlider.setFixedWidth( SLIDER_WIDTH + 100)
         hLayout.addWidget( self.iterationsMaxSlider)
         row += 1
         col = 0
@@ -843,6 +837,7 @@ class operatorWidget( QMainWindow):
         #
         # Du, Diffusion of U
         #
+        """
         self.duLbl = QLabel( "Du: %g" % self.du)
         self.duLbl.setFixedWidth( 100) 
         self.duLineEdit = QLineEdit()
@@ -873,27 +868,11 @@ class operatorWidget( QMainWindow):
         col = 1
         self.gridLayout.addLayout( hLayout, row, col)
         hLayout = QHBoxLayout()
-        #
-        # scale Du/Dv
-        #
-        self.scaleDuDvCombo = QComboBox()
-        self.scaleDuDvCombo.setToolTip( "Common scale for Du and Dv.\nBigger/smaller scales make patterns bigger/smaller")
-        for elm in utils.SCALEDUDV_VALUES:
-            self.scaleDuDvCombo.addItem(str(elm))
-        self.scaleDuDvCombo.setCurrentIndex( 0)
-        self.scaleDuDvCombo.activated.connect( self.cb_scaleDuDvCombo )
-        temp = QLabel( 'DuDvScale:')
-        temp.setFixedWidth( 100) 
-        hLayout.addWidget( temp)
-        hLayout.addWidget( self.scaleDuDvCombo)
-        hLayout.addStretch()
-        row += 1
-        col = 0
-        self.gridLayout.addLayout( hLayout, row, col)
-        hLayout = QHBoxLayout()
+        """
         #
         # ratio Du/Dv
         #
+        """
         self.ratioDuDvCombo = QComboBox()
         self.ratioDuDvCombo.setToolTip( "Ratio Du/Dv, change pattern type,\n 4 - more stripes, 1.33 - more chaos")
         for elm in utils.RATIODUDV_VALUES:
@@ -905,6 +884,7 @@ class operatorWidget( QMainWindow):
         hLayout.addWidget( temp)
         hLayout.addWidget( self.ratioDuDvCombo)
         hLayout.addStretch()
+        """
         col = 1
         self.gridLayout.addLayout( hLayout, row, col)
         hLayout = QHBoxLayout()
@@ -920,6 +900,7 @@ class operatorWidget( QMainWindow):
         self.presetRDCombo.activated.connect( self.cb_presetRDCombo )
         hLayout.addWidget( QLabel( 'PresetRD'))
         hLayout.addWidget( self.presetRDCombo)
+        hLayout.addStretch()
         #
         # dt
         #
@@ -932,12 +913,26 @@ class operatorWidget( QMainWindow):
         self.dtCombo.activated.connect( self.cb_dtCombo )
         hLayout.addWidget( QLabel( 'dt'))
         hLayout.addWidget( self.dtCombo)
-        hLayout.addStretch() 
-        row += 1 
+
+        #
+        # scale Du/Dv
+        #
+        self.scaleDuDvCombo = QComboBox()
+        self.scaleDuDvCombo.setToolTip( "Common scale for the diffusion constants Du and Dv.\nBigger/smaller scales make patterns bigger/smaller")
+        for elm in utils.SCALEDUDV_VALUES:
+            self.scaleDuDvCombo.addItem(str(elm))
+        self.scaleDuDvCombo.setCurrentIndex( 0)
+        self.scaleDuDvCombo.activated.connect( self.cb_scaleDuDvCombo )
+        temp = QLabel( 'Scale:')
+        #temp.setFixedWidth( 100) 
+        hLayout.addWidget( temp)
+        hLayout.addWidget( self.scaleDuDvCombo)
+        hLayout.addStretch()
+        row += 1
         col = 0
         self.gridLayout.addLayout( hLayout, row, col, 1, 2)
         hLayout = QHBoxLayout()
-        
+
         #
         # horizontal line
         #
@@ -977,10 +972,11 @@ class operatorWidget( QMainWindow):
         self.sigmaSlider.setMaximum( SCALE)
         self.sigmaSlider.setFixedWidth( SLIDER_WIDTH)
         hLayout.addWidget( self.sigmaSlider)
+        hLayout.addStretch()
 
         row += 1 
         col = 0
-        self.gridLayout.addLayout( hLayout, row, col, 1, 2)
+        self.gridLayout.addLayout( hLayout, row, col)
         hLayout = QHBoxLayout()
         #
         # alpha
@@ -1000,10 +996,11 @@ class operatorWidget( QMainWindow):
         self.alphaSlider.setMaximum( SCALE)
         self.alphaSlider.setFixedWidth( SLIDER_WIDTH)
         hLayout.addWidget( self.alphaSlider)
+        hLayout.addStretch()
 
-        row += 1 
-        col = 0
-        self.gridLayout.addLayout( hLayout, row, col, 1, 2)
+        #row += 1 
+        col = 1
+        self.gridLayout.addLayout( hLayout, row, col)
         hLayout = QHBoxLayout()
 
         #
@@ -1113,9 +1110,16 @@ class operatorWidget( QMainWindow):
     def on_key_press(self, event):
         print(f"Matplotlib key pressed: {event.key}")
 
-    @pyqtSlot( np.ndarray)
-    def displayDynOp( self, img) :
-        #print( "%s.displayDynOp, %s" % (self.name, repr( self.viewerMain.updateImage)))
+    @pyqtSlot( np.ndarray, str)
+    def displayDynOp( self, img, txt = 'n.n.') :
+        import HasyUtils
+        if txt == 'n.n.': 
+            print( "%s.displayDynOp, txt %s" % (self.name, txt))
+            for line in  HasyUtils.getTraceBackList():
+                print( "traceback %s" % line)
+
+        self.viewerMain.mpl.textTitle.set_text( txt)
+        self.viewerMain.pg.textTitle.setText( txt)
         self.lastImage = img.copy()
         self.viewerMain.updateImage( img)
         return 
@@ -1165,8 +1169,12 @@ class operatorWidget( QMainWindow):
 
     @pyqtSlot( float, float)
     def cb_FkEvent( self, x, y):
+        
         print( "%s.cb_FkEvent: feedRate %g killRate %g" %
                ( self.name, self.feedRate, self.killRate))
+        
+        self.stopOp()
+        
         self.feedRate = y
         self.killRate = x
         self.presetName = "A la carte"
@@ -1175,7 +1183,7 @@ class operatorWidget( QMainWindow):
         self.foreverCb.setChecked( self.forever == "True")
         self.makeOperatorFunction()
         self.cb_resetUV()
-        self.cb_runStop()
+        self.startOp()
         # print( "%s.cb_FkEvent x %g y %g" % (self.name, x, y))
         return
 
@@ -1227,7 +1235,7 @@ class operatorWidget( QMainWindow):
         self.feedRate = float( self.feedRateLineEdit.text()) 
         self.feedRateLbl.setText( "F: %6.4f" % self.feedRate)
         self.feedRateLineEdit.clear()
-        self.viewerFk.label.paintFk( self.feedRate, self.killRate) 
+        self.viewerFk.labelFk.paintFk( self.feedRate, self.killRate) 
         self.updateGUI()
         return 
 
@@ -1235,10 +1243,10 @@ class operatorWidget( QMainWindow):
         self.killRate = float( self.killRateLineEdit.text()) 
         self.killRateLbl.setText( "k: %6.4f" % self.killRate)
         self.killRateLineEdit.clear()
-        self.viewerFk.label.paintFk( self.feedRate, self.killRate) 
+        self.viewerFk.labelFk.paintFk( self.feedRate, self.killRate) 
         self.updateGUI()
         return 
-
+    """
     def cb_duPushButton( self): 
         self.du = float( self.duLineEdit.text()) 
         self.duLbl.setText( "  Du: %6.4f" % self.du)
@@ -1252,6 +1260,7 @@ class operatorWidget( QMainWindow):
         self.dvLineEdit.clear()
         self.updateGUI()
         return 
+    """
 
     def cb_iterSlider( self, i):
         self.iterationsMax = i
@@ -1289,8 +1298,8 @@ class operatorWidget( QMainWindow):
     def mkColorCb( self, i):
         def f():
             self.colorPars.colorMapName = i
-            print( "%s.mkColorCb: %s id %d" % 
-                   ( self.name, self.colorPars.colorMapName, id( self.colorPars.colorMapName)))
+            #print( "%s.mkColorCb: %s id %d" % 
+            #       ( self.name, self.colorPars.colorMapName, id( self.colorPars.colorMapName)))
             self.colorPars.rotateColorMapIndex = 0
             if self.colorWidget.cmapLbl is not None:
                 self.colorWidget.cmapLbl.setText( "CMAP: %s" % self.colorPars.colorMapName)
@@ -1312,12 +1321,12 @@ class operatorWidget( QMainWindow):
             self.feedRatePushButton.setEnabled( True)
             self.killRateLineEdit.setEnabled( True)
             self.killRatePushButton.setEnabled( True)
-            self.duLineEdit.setEnabled( True)
-            self.duPushButton.setEnabled( True)
-            self.dvLineEdit.setEnabled( True)
-            self.dvPushButton.setEnabled( True)
+            #self.duLineEdit.setEnabled( True)
+            #self.duPushButton.setEnabled( True)
+            #self.dvLineEdit.setEnabled( True)
+            #self.dvPushButton.setEnabled( True)
             self.scaleDuDvCombo.setEnabled( True) 
-            self.ratioDuDvCombo.setEnabled( True) 
+            #self.ratioDuDvCombo.setEnabled( True) 
             self.vInitCombo.setEnabled( True)
             #self.uInitCombo.setEnabled( True)
             #self.wOutputCombo.setEnabled( True)
@@ -1335,12 +1344,12 @@ class operatorWidget( QMainWindow):
             self.feedRatePushButton.setEnabled( True)
             self.killRateLineEdit.setEnabled( True)
             self.killRatePushButton.setEnabled( True)
-            self.duLineEdit.setEnabled( True)
-            self.duPushButton.setEnabled( True)
-            self.dvLineEdit.setEnabled( True)
-            self.dvPushButton.setEnabled( True)
+            #self.duLineEdit.setEnabled( True)
+            #self.duPushButton.setEnabled( True)
+            #self.dvLineEdit.setEnabled( True)
+            #self.dvPushButton.setEnabled( True)
             self.scaleDuDvCombo.setEnabled( True) 
-            self.ratioDuDvCombo.setEnabled( True) 
+            #self.ratioDuDvCombo.setEnabled( True) 
             self.vInitCombo.setEnabled( True)
             #self.uInitCombo.setEnabled( True)
             #self.wOutputCombo.setEnabled( True)
@@ -1358,12 +1367,12 @@ class operatorWidget( QMainWindow):
             self.feedRatePushButton.setEnabled( False)
             self.killRateLineEdit.setEnabled( False)
             self.killRatePushButton.setEnabled( False)
-            self.duLineEdit.setEnabled( False)
-            self.duPushButton.setEnabled( False)
-            self.dvLineEdit.setEnabled( False)
-            self.dvPushButton.setEnabled( False)
+            #self.duLineEdit.setEnabled( False)
+            #self.duPushButton.setEnabled( False)
+            #self.dvLineEdit.setEnabled( False)
+            #self.dvPushButton.setEnabled( False)
             self.scaleDuDvCombo.setEnabled( False) 
-            self.ratioDuDvCombo.setEnabled( False) 
+            #self.ratioDuDvCombo.setEnabled( False) 
             self.vInitCombo.setEnabled( True)
             #self.uInitCombo.setEnabled( False)
             #self.wOutputCombo.setEnabled( False)
@@ -1385,12 +1394,13 @@ class operatorWidget( QMainWindow):
         self.scaleDuDv = utils.SCALEDUDV_VALUES[i]
         self.du = DU_DEFAULT
         self.du *= self.scaleDuDv
-        self.dv = self.du/self.ratioDuDv
-        self.duLbl.setText( "  Du: %g" % self.du)
-        self.dvLbl.setText( "  Dv: %g" % self.dv)
-        self.makeOperatorFunction()
+        self.dv = self.du/self.ratioDuDv # always 2
+        #self.duLbl.setText( "  Du: %g" % self.du)
+        #self.dvLbl.setText( "  Dv: %g" % self.dv)
+        #self.makeOperatorFunction()
         return
     
+    """
     def cb_ratioDuDvCombo( self, i):
         self.ratioDuDv = utils.RATIODUDV_VALUES[i]
         self.du = 0.16
@@ -1401,7 +1411,7 @@ class operatorWidget( QMainWindow):
         self.dvLbl.setText( "  Dv: %g" % self.dv)
         self.makeOperatorFunction()
         return
-    
+    """
     def cb_sigmaSlider( self, i):
         # 0 10
         self.sigma = float(i)/10.
@@ -1468,6 +1478,7 @@ class operatorWidget( QMainWindow):
         return
 
     def cb_vInitCombo( self, i):
+
         self.vInit = V_INIT_VALUES[ i]
         if self.mode != 'standalone':
             data = self.dataPtr.dataMandelbrotSet.copy()
@@ -1478,7 +1489,8 @@ class operatorWidget( QMainWindow):
 
         V_in = np.clip( self.V_in * 1023, 0, 1023).astype(np.float32)
         self.dataPtr.dataMandelbrotSet = V_in.copy()
-        self.frameReady.emit( self.dataPtr.dataMandelbrotSet)
+        temp = self.prepareTitleString()
+        self.frameReady.emit( self.dataPtr.dataMandelbrotSet, temp)
 
         return
 
@@ -1514,9 +1526,6 @@ class operatorWidget( QMainWindow):
     def cb_close( self):
 
         if self.mode == 'standalone':
-            #print( "%s.cb_close: calling self.viewerMain.close()" % self.name)
-            if self.mode == 'standalone':
-                self.viewerDebugColoring.close()
             self.viewerMain.close()
             self.viewerFk.close()
             self.close()
@@ -1529,27 +1538,9 @@ class operatorWidget( QMainWindow):
 
     def setDefaults( self):
         self.widthDynOp = utils.WIDTH_VALUES[0]
-        self.debugColoring = "False"
         self.updateGUI()
         return 
 
-    @pyqtSlot( bool)
-    def cb_debugColoring( self, i):
-        if not self.useMPL:
-            utils.message( None, "%s.cb_debugColoring: only with MPL" % ( self.name))
-            return 
-        if i:
-            self.setDebugColoring.emit( True)
-            self.debugColoring = "True" 
-            self.viewerDebugColoring.showMPL()
-            self.viewerDebugColoring.show()
-        else:
-            self.setDebugColoring.emit( False)
-            self.debugColoring = "False"
-            self.viewerDebugColoring.hide()
-
-        return 
-    
     def cb_reset( self):
         self.setDefaults()
         self.updateGUI()
@@ -1557,6 +1548,11 @@ class operatorWidget( QMainWindow):
 
     def loadPreset(self, name):
         #print( "%s.loadPreset %s" % ( self.name, name))
+
+        if (self.thread is not None) and self.thread.isRunning():
+            print( "%s.loadPreset: thread is running, Stop it or wait for finish " % self.name) 
+            return 
+        
         self.logWidget.append( "%s.loadPreset %s" % ( self.name, name))
         if name == 'A la carte':
             self.logWidget.append( "%s.loadPreset-1 %s" % ( self.name, name))
@@ -1610,12 +1606,19 @@ class operatorWidget( QMainWindow):
         self.feedRate = p["F"]
         self.killRate = p["k"]
         self.viewerFk.labelFk.paintFk( self.feedRate, self.killRate) 
-        self.du = 0.16 # p["Du"]
+        self.du = 0.16
+        try: 
+            self.du = p["Du"]
+        except:
+            pass
         self.scaleDuDv = self.du/DU_DEFAULT
-        self.ratioDuDv = self.du/self.dv
-        self.dv = 0.08 # p["Dv"]
-        temp = self.dv*SCALE/DV_MAX
-        
+        #self.ratioDuDv = self.du/self.dv
+        self.dv = 0.08
+        try: 
+            self.dv = p["Dv"] 
+        except:
+            pass
+
         self.dt = p["dt"]
         self.dtCombo.setCurrentIndex(
             utils.findCurrentIndex( self.dt, DT_VALUES))
@@ -1631,6 +1634,12 @@ class operatorWidget( QMainWindow):
         return
 
     def cb_presetRDCombo(self, i):
+
+        if (self.thread is not None) and self.thread.isRunning():
+            self.logWidget.append( "%s.cb_presetRDCombo: thread is running, calling stopOp" % self.name) 
+            self.stopOp()
+            return 
+
         name = sorted(utils.PRESET_RD_VALUES.keys())[i]
         if name == "A la carte":
             temp = QMessageBox()
@@ -1642,6 +1651,8 @@ class operatorWidget( QMainWindow):
         
         self.loadPresetRD( self.presetName)
         self.makeOperatorFunction()
+        self.cb_resetUV()
+        self.cb_runStop()
 
         return
 
@@ -1651,6 +1662,12 @@ class operatorWidget( QMainWindow):
         return
     
     def cb_presetSSCombo(self, i):
+        
+        if (self.thread is not None) and self.thread.isRunning():
+            self.logWidget.append( "%s.cb_presetSSCombo: thread is running, calling stopOp" % self.name) 
+            self.stopOp()
+            return
+        
         self.presetName = sorted(utils.PRESET_SS_VALUES.keys())[i]
         self.loadPreset( self.presetName) 
         self.makeOperatorFunction()
@@ -1662,14 +1679,15 @@ class operatorWidget( QMainWindow):
             self.repeatPtr()
         return 
 
-    def catchFrameReady( self, data):
+    def catchFrameReady( self, data, txt):
+
         if data.shape[0] == 10: 
             print( "operator.catchFrameReady: data %s" % repr( data))
         
         if self.mode == 'standalone':
-            self.displayDynOp( data)
+            self.displayDynOp( data, txt)
         else:
-            self.parent.displayDynOp( data)
+            self.parent.displayDynOp( data, txt)
         return
 
 
@@ -1683,12 +1701,29 @@ class operatorWidget( QMainWindow):
                                   (nIter, elapsed, diff))
 
         return 
-    
+
+    def prepareTitleString( self):
+        argout = "DynOp"
+        if self.operatorName == "GrayScott":
+            argout = "%s: F %.4f k %.4f" % ( self.operatorName, self.feedRate, self.killRate)
+        elif self.operatorName == "GrayScottPython":
+            argout = "%s: F %g k %g sigma %g" % ( self.operatorName, self.feedRate,
+                                                  self.killRate, self.sigma)
+        elif self.operatorName == "AntiDiffusionV1" or \
+             self.operatorName == "AntiDiffusionV2" or \
+             self.operatorName == "AntiDiffusionPython" or \
+             self.operatorName == "Shock" or \
+             self.operatorName == "ShockOsherRudin": 
+            argout = "%s: sigma %g alpha %g" % ( self.operatorName, self.sigma, self.alpha)
+
+        return argout
+
     def invokeTestFunction( self):
         while True:
             time.sleep( 1)
             print( "testFunction busy")
-            self.worker.frameReady.emit( self.dataPtr.dataMandelbrotSet)
+            temp = 'testfunction'
+            self.worker.frameReady.emit( self.dataPtr.dataMandelbrotSet, temp)
             if self.stopRequested:
                 print( "worker found stopRequested")
                 self.parent.stopRequested = False
@@ -1719,7 +1754,9 @@ class operatorWidget( QMainWindow):
             
         self.dataPtr.dataMandelbrotSet = \
             np.clip( self.dataPtr.dataMandelbrotSet * 1023, 0, 1023).astype(np.float32)
-        self.frameReady.emit( self.dataPtr.dataMandelbrotSet)
+
+        temp = self.prepareTitleString()
+        self.frameReady.emit( self.dataPtr.dataMandelbrotSet, temp)
         self.UVempty = True
         return
     
@@ -1738,7 +1775,7 @@ class operatorWidget( QMainWindow):
             self.dataPtr.execDynOpCb.setChecked( self.dataPtr.execDynOp == "True")
         
         if (self.thread is not None) and self.thread.isRunning():
-            print( "%s.cb_runStop: is running, calling stopOp" % self.name) 
+            #print( "%s.cb_runStop: is running, calling stopOp" % self.name) 
             self.stopOp()
             return 
 
@@ -1765,7 +1802,7 @@ class operatorWidget( QMainWindow):
 
     def startOp( self):
 
-        #print( "%s.startOp" % self.name) 
+        #self.logWidget.append( "%s.startOp" % self.name)
         self.makeOperatorFunction()
         self.worker = DynamicOperatorWorker( self, self.operatorFunction)
         self.thread = QThread()
@@ -1836,7 +1873,8 @@ class operatorWidget( QMainWindow):
         self.viewerMain.setWindowFlags(Qt.Window)
         self.viewerMain.show()
 
-        self.frameReady.emit( self.dataPtr.dataMandelbrotSet)
+        temp = self.prepareTitleString()
+        self.frameReady.emit( self.dataPtr.dataMandelbrotSet, temp)
         
         return
     
@@ -1862,6 +1900,9 @@ class operatorWidget( QMainWindow):
             uInit = self.uInit
             vInit = self.vInit
             nIter = 1
+            # +++
+            #self.logWidget.append( "%s.mkOpFunc: GrayScott: F %g k %g, du %g, dv %g, dt %g" %
+            #       ( self.name, F, k, Du, Dv, dt))
             if self.UVempty:
                 self.iterations = 0
                 self.U_in, self.V_in = self.prepareUandV( data, uInit, vInit)
@@ -2004,6 +2045,7 @@ class operatorWidget( QMainWindow):
         """ 
         data can be MBS
         """
+
         #print( "OpFunc: GrayScott U_in %s Y_in %s F: %g k: %g du: %g dv: %g nIter: %d dt: %g" %
         #       (  repr( U_in.shape), repr( V_in.shape), F, k, Du, Dv, nIter, dt))
 
@@ -2338,6 +2380,7 @@ class operatorWidget( QMainWindow):
             del hsh[ 'dv']
         except:
             pass
+
         print( "  dv: %g " % self.dv)
 
         self.scaleDuDv = 1
@@ -2347,13 +2390,18 @@ class operatorWidget( QMainWindow):
         except:
             pass
         print( "  scaleDuDv: %g " % self.scaleDuDv)
-        
-        self.ratioDuDv = 2
-        try:
-            self.ratioDuDv = float( hsh[ 'ratioDuDv'])
-            del hsh[ 'ratioDuDv']
-        except:
-            pass
+
+        #self.du *= self.scaleDuDv
+        #self.dv *= self.scaleDuDv
+        #print( "  du: %g (rescaled) " % self.du)
+        #print( "  dv: %g (rescaled) " % self.dv)
+
+        self.ratioDuDv = 2 # like 0.16 and 0.08
+        #try:
+        #    self.ratioDuDv = float( hsh[ 'ratioDuDv'])
+        #    del hsh[ 'ratioDuDv']
+        #except:
+        #    pass
         print( "  ratioDuDv: %g " % self.ratioDuDv)
         
         self.dt = 0.5
@@ -2427,23 +2475,26 @@ class operatorWidget( QMainWindow):
         return
     
     def cb_FkMap( self):
+
+        #
+        # ensure the thread is stopped
+        #
+        self.stopOp()
+        
         self.viewerFk.show()
         return 
 
     def cb_helpOverview(self):
         QMessageBox.about(self, self.tr("Help Basics"), self.tr(
-"<h3> The Operator Widget</h3>"
-" n.n.            <br><br>"  
-"<ul>"
-"<li> MB-left - Zoom into the set</li>"
-"<li> MB-middle - Move center, no zoom</li>"
-"<li> MB-right - Define start and end points for scans.</li>"
-"</ul>" 
+"<h3> The Dynamic Operator Widget</h3>"
+"Gray-Scott <br>Reaction-diffusion model: U is consumed by V: U + 2V = 3V. The reaction is controlled by the constants F (feed rate for U), k (kill rate for V) and the diffusion constants du and dv. To reduce the number of free parameters, we set du = 2*dv and we allow for a common factor that scales du = 0.16 und dv = 0.08.<br> "
+"<br>"
+"Scale space: <br> Apply blurring (forward diffusion, parameter: sigma) and sharpening (anti diffusion, parameter: alpha). This method can nicely be used for structures like the mandelbrot set."
                 ))
 
 class DynamicOperatorWorker(QObject):
 
-    frameReady = pyqtSignal(np.ndarray)
+    frameReady = pyqtSignal(np.ndarray, str)
     logMessage = pyqtSignal(str)
     iterationInfo = pyqtSignal(int, float, float)  
     finished = pyqtSignal()
@@ -2510,7 +2561,21 @@ class DynamicOperatorWorker(QObject):
 
         self.parent.iterations += nIter
 
-        self.frameReady.emit( self.parent.dataPtr.dataMandelbrotSet)
+        temp = self.parent.prepareTitleString()
+        
+        if self.parent.dataPtr.dataMandelbrotSet.max() is math.nan or \
+           self.parent.dataPtr.dataMandelbrotSet.max() > utils.DATA_NORM or \
+           self.parent.dataPtr.dataMandelbrotSet.min() < 0:
+            self.finished.emit()
+            self.logMessage.emit( "%s.step: dataMax is out of bounds" %
+                                  ( self.name))
+            self.logMessage.emit( "%s.step: consider to reduce Scale" %
+                                  ( self.name))
+            self.parent.cb_resetUV()
+
+            return 
+          
+        self.frameReady.emit( self.parent.dataPtr.dataMandelbrotSet, temp)
 
         self.parent.UVempty = False
 
@@ -2540,7 +2605,7 @@ class DynamicOperatorWorker(QObject):
                                             self.parent.alpha,
                                             repr( self.parent.normLoop)))
                 elif self.parent.operatorName.find( "GrayScottPython") == 0:
-                    self.logMessage.emit( "%s.step: F %g k %g sigma" %
+                    self.logMessage.emit( "%s.step: F %g k %g sigma %g" %
                                           ( self.name,
                                             self.parent.feedRate,
                                             self.parent.killRate, 

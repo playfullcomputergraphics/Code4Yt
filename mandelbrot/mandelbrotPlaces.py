@@ -107,6 +107,7 @@ class places( QMainWindow):
             self.scrollArea.setWidgetResizable(True)
             #self.scrollArea.setSizePolicy(QSizePolicy.MinimumExpanding, QSizePolicy.Expanding)
             #self.scrollArea.setMinimumWidth( 1000)
+            #self.scrollArea.setMinimumHeight( 700)
 
         if self.w is None: 
             self.w = QWidget()
@@ -136,7 +137,8 @@ class places( QMainWindow):
         row = 0
         self.checkBoxes = []
         self.setStyleSheet("QLabel { font-size: 10pt; }")
-        # +++
+        self.gridLayout.addWidget( QLabel( "Temporary  files"), iOff, 0)
+        iOff += 1
         for i, path in enumerate( self.thumbnails):
             thumb = utils.ClickableThumbnail( path, parent = self)
             thumb.setPixmap(QPixmap(thumb.image_path).scaled( THUMB_SIZE, THUMB_SIZE))
@@ -148,14 +150,15 @@ class places( QMainWindow):
             temp = QCheckBox( utils.formatThumbLabel( path))
             self.checkBoxes.append( (temp, path))
             vLayout.addWidget( temp) 
-            row = (i // ncol)
+            row = (i // ncol) + iOff
             col = i % ncol
             self.gridLayout.addLayout( vLayout, row, col)
+            # removed because there many small path names in the F/k plot
             if self.prefix == "DynOp":
                 lbl = utils.handleFeedAndKillRate( path, self.viewerFk)
                 self.path2Lbl[ path] = lbl
-        iOff = row
 
+        iOff = row
         iOff += 1
         #
         # horizontal line
@@ -167,7 +170,7 @@ class places( QMainWindow):
         self.gridLayout.addWidget(line, iOff, 0, 1, ncol)
         iOff += 1
         
-        self.gridLayout.addWidget( QLabel( "Named .png  files"), iOff, 0)
+        self.gridLayout.addWidget( QLabel( "Named files"), iOff, 0)
         iOff += 1
         #
         # find the named files: MBN_, DynOpN_
@@ -185,12 +188,17 @@ class places( QMainWindow):
             vLayout = QVBoxLayout()
             vLayout.addWidget( thumb)
             vLayout.addWidget( QLabel( path.split('/')[-1]))
+            temp = QCheckBox( utils.formatThumbLabel( path))
+            self.checkBoxes.append( (temp, path))
+            vLayout.addWidget( temp) 
+
             row = (i // ncol) + iOff
             col = i % ncol
             self.gridLayout.addLayout( vLayout, row, col) 
             if self.prefix == "DynOp":
                 lbl = utils.handleFeedAndKillRate( path, self.viewerFk)
                 self.path2Lbl[ path] = lbl
+
         iOff = row
 
         iOff += 1
@@ -221,6 +229,10 @@ class places( QMainWindow):
             vLayout = QVBoxLayout()
             vLayout.addWidget( thumb)
             vLayout.addWidget( QLabel( path.split('/')[-1]))
+            temp = QCheckBox( utils.formatThumbLabel( path))
+            self.checkBoxes.append( (temp, path))
+            vLayout.addWidget( temp) 
+
             row = (i // ncol) + iOff
             col = i % ncol
             self.gridLayout.addLayout( vLayout, row, col) 
@@ -242,6 +254,20 @@ class places( QMainWindow):
         temp.clicked.connect( self.cb_delete)       
         self.statusBar.addWidget( temp)
         #
+        # ToPublished
+        #
+        temp = QPushButton("AddP")
+        temp.clicked.connect( self.cb_toPublished)       
+        temp.setToolTip( "Move to 'Published Files'")
+        self.statusBar.addWidget( temp)
+        #
+        # ToNotPublished
+        #
+        temp = QPushButton("RemoveP")
+        temp.clicked.connect( self.cb_toNotPublished)       
+        temp.setToolTip( "Move to 'Named Files'")
+        self.statusBar.addWidget( temp)
+        #
         # quit
         #
         quit = QPushButton("&Quit")
@@ -257,6 +283,58 @@ class places( QMainWindow):
             if elm[0].isChecked():
                 os.remove( elm[1])
                 self.parent.logWidget.append( "Deleted %s" % elm[1])
+        self.prepareCentralWidget()
+
+        return
+
+    def toPublished( self, name):
+        """
+        ./places/DynOpN_F740k640a9.png --> 
+           ./places/DynOpNP_F740k640a9.png 
+        """
+        if name.find( "./places/DynOpN_") != 0:
+            self.parent.logWidget.append( "ToPublished %s, not renamed" % name)
+            return
+        #
+        # cut ./places/DynOpN_F740k640a9.png to _F740k640a9.png
+        #
+        newName = "./places/DynOpNP%s" % name[15:]
+        os.rename( name, newName)
+        self.parent.logWidget.append( "ToPublished renamed %s to " % (name))
+        self.parent.logWidget.append( "    %s" % (newName))
+        return
+
+    def toNotPublished( self, name):
+        """
+        ./places/DynOpNP_F740k640a9.png --> 
+           ./places/DynOpN_F740k640a9.png 
+        """
+        if name.find( "./places/DynOpNP_") != 0:
+            self.parent.logWidget.append( "ToPublished %s, not renamed" % name)
+            return
+        #
+        # cut ./places/DynOpN_F740k640a9.png to _F740k640a9.png
+        #
+        newName = "./places/DynOpN%s" % name[16:]
+        os.rename( name, newName)
+        self.parent.logWidget.append( "ToNotPublished renamed %s to " % (name))
+        self.parent.logWidget.append( "    %s" % (newName))
+        return
+    
+    def cb_toPublished( self):
+        for elm in self.checkBoxes:
+            if elm[0].isChecked():
+                self.toPublished( elm[1])
+
+        self.prepareCentralWidget()
+
+        return
+    
+    def cb_toNotPublished( self):
+        for elm in self.checkBoxes:
+            if elm[0].isChecked():
+                self.toNotPublished( elm[1])
+
         self.prepareCentralWidget()
 
         return

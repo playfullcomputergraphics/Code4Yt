@@ -64,7 +64,7 @@ MBS_Attrs = METADATA_MEMBERS + \
       'progressLbl', 'progressLblBg', 'execDynOpCb', 
       'statusBar', 'scanMarker', 'placesWidget', 'cxOld', 'cyOld', 'deltaOld', 
       'animateAtConstantWidth', 'animateAtConstantWidthAction',  
-      'animatePb', 'debugSpiral', 'debugColoring',  
+      'animatePb', 'debugSpiral', 
       'overviewAction', 'cython', 'figSize3D', 
       'fontSize', 'numba', 'numbaAction', 'colorsMenu', 'allColorsMenu', 
       'deltaLbl', 'mandelbrotMode', 'mandelbrotModeCombo', 
@@ -114,7 +114,7 @@ class MBSMainWindow( QMainWindow):
                                                        app = self.app,
                                                        title = "Coloring",
                                                        colorPars = self.colorPars)
-        self.setWindowTitle("Mandelbrot Set")
+        self.setWindowTitle("Mandelbrot Explorer")
 
         self.viewerSpiral = PGViewer.SpiralDebugView( self)
         self.viewerSpiral.setWindowTitle( "Spiral Debug")
@@ -143,14 +143,14 @@ class MBSMainWindow( QMainWindow):
         self.engine.MBSUpdated.connect( self.displayMBS)
         self.engine.JuliaSetUpdated.connect(self.viewerJS.updateImage)
 
-        self.setDebugColoring.connect( self.viewerMain.setDebugColoring)
+        self.setDebugColoring.connect( self.viewerDebugColoring.mpl.setDebugColoring)
+        self.viewerMain.coloringOutput.connect( self.viewerDebugColoring.mpl.createDebugColoringOutput)
         
         self.viewerMain.clickedMB1.connect(self.cb_onViewerClickedMB1)
         self.viewerMain.clickedShiftMB1.connect(self.cb_onViewerClickedShiftMB1)
         self.viewerMain.clickedMB2.connect(self.cb_onViewerClickedMB2)
         self.viewerMain.clickedMB3.connect(self.cb_onViewerClickedMB3)
         self.viewerMain.deltaLbl.connect(self.cb_deltaLbl)
-        self.viewerMain.coloringOutput.connect( self.viewerDebugColoring.mpl.createDebugColoringOutput)
         
         self.initMembers() 
         self.setDefaults()
@@ -230,11 +230,15 @@ class MBSMainWindow( QMainWindow):
 
     def displayMBS( self, img):
         #print( "%s.displayEscapeCount" % self.name)
+        self.viewerMain.mpl.textTitle.set_text( r'$z_{n+1} = z_n^2 + c, z_0 = 0$')
+        self.viewerMain.pg.textTitle.setText( 'z(n+1) = z(n)**2 + c, z(0) = 0') 
         self.displayImage( img)
         return
     
-    def displayDynOp( self, img):
+    def displayDynOp( self, img, txt):
         #print( "%s.displayDynOp" % self.name)
+        self.viewerMain.mpl.textTitle.set_text( txt)
+        self.viewerMain.pg.textTitle.setText( txt)
         self.displayImage( img)
         return
     
@@ -291,6 +295,8 @@ class MBSMainWindow( QMainWindow):
     
     def initMembers( self):
 
+        self.isAnimating = False
+        
         self.scanMarker = None
         self.rmColorAction = None
         self.cxOld = None
@@ -359,10 +365,6 @@ class MBSMainWindow( QMainWindow):
         if self.rmColorAction is not None: 
             self.rmColorAction.setChecked( self.rmColor == "k")
 
-        self.debugColoring = "False"
-        #if self.useMPL and self.viewerDebugColoring is not None:
-        #    self.viewerDebugColoring.hide()
-        
         self.debugSpeed = "False"
 
         self.stopRequested = False
@@ -524,10 +526,10 @@ class MBSMainWindow( QMainWindow):
         #
         # debugColoring
         #
-        self.debugColoringAction = QAction('DebugColoring', self, checkable = True) 
+        self.debugColoringAction = QAction('DebugColoring (MPL)', self, checkable = True) 
         self.debugColoringAction.triggered.connect( self.cb_debugColoring)
         self.debugColoringAction.setStatusTip( "Enable debugColoring mode")
-        self.debugColoringAction.setChecked( self.debugColoring == "True")
+        self.debugColoringAction.setChecked( self.viewerMain.mpl.debugColoring)
         self.flagsMenu.addAction( self.debugColoringAction)
         #
         # debugSpeed
@@ -833,7 +835,7 @@ class MBSMainWindow( QMainWindow):
         #self.logWidget.setMinimumHeight( 80)
         self.logWidget.setFixedHeight( 100)
         self.logWidget.setReadOnly( 1)
-        self.logWidget.append( "Use Shift-MB1 to inspect the image") 
+        self.logWidget.append( "Use Shift-MB1 to inspect pixels") 
         row += 1
         col = 0
         self.gridLayout.addWidget( self.logWidget, row, col, 1, 3)
@@ -938,14 +940,14 @@ class MBSMainWindow( QMainWindow):
         # ExecDynOp
         #
         self.execDynOpCb = QCheckBox("XOp")
-        self.execDynOpCb.setToolTip( "Execute dynamic operator")
+        self.execDynOpCb.setToolTip( "Execute dynamic operator with each cycle")
         self.execDynOpCb.clicked.connect( self.cb_execDynOp)       
         self.statusBar.addPermanentWidget( self.execDynOpCb)
         #
         # Operator
         #
         self.DynOpPb = QPushButton("DynOp")
-        self.DynOpPb.setToolTip( "Open Dynamic Self.DynOpPb widget")
+        self.DynOpPb.setToolTip( "Open Dynamic Operator widget")
         self.DynOpPb.clicked.connect( self.cb_dynamicOperator)       
         self.statusBar.addPermanentWidget( self.DynOpPb)
         #
@@ -1040,7 +1042,7 @@ class MBSMainWindow( QMainWindow):
         self.juliaModeCombo.setCurrentIndex( 
             utils.findCurrentIndex( self.juliaMode, JULIA_MODE_VALUES))
 
-        self.debugColoringAction.setChecked( self.debugColoring == "True")
+        self.debugColoringAction.setChecked( self.viewerMain.mpl.debugColoring)
 
         self.debugSpeedAction.setChecked( self.debugSpeed == "True")
         
@@ -1051,11 +1053,6 @@ class MBSMainWindow( QMainWindow):
     #    
     # === callbacks    
     #
-
-    #def cb_coloringOutput( self, a, b):
-    #    print( "%s.cb_coloringOutput: relaying output" % self.name)
-    #    self.viewerDebugColoring.mpl.createDebugColoringOutput( a, b)
-    #    return 
 
     def cb_deltaLbl( self, txt):
         self.deltaLbl.setText( txt)
@@ -1077,6 +1074,8 @@ class MBSMainWindow( QMainWindow):
             self.switchPb.setText( "PG")
             self.viewerMain.showMPL()
 
+        self.viewerMain.setColor()
+            
         self.colorWidget.updateGUI()
         
         self.operatorWidget.close()
@@ -1341,7 +1340,6 @@ class MBSMainWindow( QMainWindow):
 
     def mkColorCb( self, i):
         def f():
-            #print( "PGM: mkColor %s" % i)
             self.colorPars.colorMapName =  i
             self.colorPars.rotateColorMapIndex = 0
             if self.colorWidget.cmapLbl is not None:
@@ -1349,6 +1347,7 @@ class MBSMainWindow( QMainWindow):
             self.viewerMain.setColor()
             self.viewerJS.setColor() 
             self.viewerMain.updateImage( self.dataMandelbrotSet)
+            self.colorWidget.updateGUI()
             #self.viewerJS.updateImage( self.dataJuliaSet)
 
             return 
@@ -1394,11 +1393,12 @@ class MBSMainWindow( QMainWindow):
     def mkCenterCb( self, name):
         def f():
             #self.logWidget.append( "mkCenter: resetMarker to %s: (%g, %g)" % 
-            #                       (name, self.centerHsh[ name][ 'cx'], self.centerHsh[ name][ 'cy']))
-            self.resetMarker.set( x = self.centerHsh[ name][ 'cx'], 
-                                  y = self.centerHsh[ name][ 'cy'], 
-                                  text = r'+', 
-                                  color=self.rmColor)
+            #                       (name, self.centerHsh[ name][ 'cx'],
+            #                        self.centerHsh[ name][ 'cy']))
+            self.viewerMain.setResetMarker( x = self.centerHsh[ name][ 'cx'], 
+                                            y = self.centerHsh[ name][ 'cy'], 
+                                            text = r'+', 
+                                            color=self.rmColor)
             self.lastFileRead = self.centerHsh[ name][ 'fName'] 
             temp = utils.trimCenterName( self.lastFileRead)
             self.lastReadLbl.setText( temp)
@@ -1561,16 +1561,20 @@ class MBSMainWindow( QMainWindow):
     @pyqtSlot( bool)
     def cb_debugColoring( self, i):
         if not self.useMPL:
-            return 
+            utils.message( None,
+                           "%s.cb_debugColoring: this feature can only be used with matplotlib" %
+                           self.name)
+            self.debugColoringAction.setChecked( False)
+            
+            return
+        
         if i:
             self.setDebugColoring.emit( True)
-            self.debugColoring = "True" 
             self.viewerDebugColoring.showMPL()
             self.engine.calcMandelbrotSet()
             self.viewerDebugColoring.show()
         else:
             self.setDebugColoring.emit( False)
-            self.debugColoring = "False"
             self.viewerDebugColoring.hide()
 
         return 
@@ -1603,11 +1607,13 @@ class MBSMainWindow( QMainWindow):
     def cb_animateZoom( self):
             
         if self.deltaM > 2.9:
-            temp = QMessageBox()
-            temp.question(self,'', 
-                          "animate: zoom-in first, then animate'", 
-                          temp.Ok )
+            utils.message( None, "%s.animateZoom: zoom-in first, then animate" % self.name)
             return
+
+        if self.isAnimating:
+            self.stopRequested = True
+            return 
+        
         vminEnd = self.colorPars.vmin
 
         vmaxDiff = 1024. - self.colorPars.vmax

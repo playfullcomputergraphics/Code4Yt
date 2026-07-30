@@ -25,8 +25,6 @@ PNG_VERSION = "MPL_1.0.0"
 
 NCOLORCYCLIC_VALUES = [ 128, 256]
 
-CMAP_MAX = 1024 
-
 ANIMATIONFACTOR_VALUES = [ 0.97, 0.99, 0.98, 0.97, 0.96, 0.95]
 
 PRESET_RD_VALUES = {
@@ -34,17 +32,19 @@ PRESET_RD_VALUES = {
     { "params": { "F": 0.010, "k": 0.047, "IterationsMax": 10000, "dt": 0.1}}, 
     "Alpha 2 (F140k540, Spots, fluctuating, pulsating)":
     { "params": { "F": 0.014, "k": 0.054, "IterationsMax": 10000, "dt": 0.2}}, 
-    "Beta 1 (F140k390, Chaos, boiling)":
-    { "params": { "F": 0.014, "k": 0.039, "IterationsMax": 20000, "dt": 0.1}},
-    "Beta 2 (F260k510, Chaos, boiling)":
+    "Alpha 3 (F140k540, Spots and loops)":
+    { "params": { "F": 0.014, "k": 0.054, "IterationsMax": 20000, "dt": 0.1}},
+    "Alpha 4 (F180k510, Moving spots)":
+    { "params": { "F": 0.018, "k": 0.051, "IterationsMax": 20000, "dt": 0.1}},
+    "Beta 2 (F260k510, Chaos)":
     { "params": { "F": 0.026, "k": 0.051, "IterationsMax": 10000, "dt": 0.2}},
     "Beta 3 (F390k580, Chaos to Turing negatons)":
     { "params": { "F": 0.039, "k": 0.058, "IterationsMax": 10000, "dt": 0.2}},
-    "Beta 4 (F353k566, Chaos with negatons)":
+    "Beta/Delta (F353k566, Chaos with negatons)":
     { "params": { "F": 0.0353, "k": 0.0566, "IterationsMax": 10000, "dt": 0.2}},
     "Delta (F420k590, Turing patterns)":
     { "params": { "F": 0.042, "k": 0.059, "IterationsMax": 5000, "dt": 0.1}},
-    "Epsilon (F220k590, Spots, fluctuating)":
+    "Epsilon (F220k590, Warring microbes)":
     { "params": { "F": 0.022, "k": 0.059, "IterationsMax": 10000, "dt": 0.5}},
     "Eta (F340k618, Spots and worms)":
     { "params": { "F": 0.034, "k": 0.0618, "IterationsMax": 10000, "dt": 0.5}},
@@ -52,27 +52,27 @@ PRESET_RD_VALUES = {
     { "params": { "F": 0.026, "k": 0.055, "IterationsMax": 10000, "dt": 0.5}},
     "Iota (F460k594, Negatons)":
     { "params": { "F": 0.046, "k": 0.0594, "IterationsMax": 10000, "dt": 0.5}},
-    "Kappa 1 (F500k630, Mazes)":
-    { "params": { "F": 0.050, "k": 0.063, "IterationsMax": 10000, "dt": 1.0}},
-    "Kappa 2 (F820k590, Precritical bubbles)":
-    { "params": { "F": 0.082, "k": 0.059, "IterationsMax": 20000, "dt": 1.0}},
     "Kappa 3 (F290k570, Mazes)":
     { "params": { "F": 0.029, "k": 0.057, "IterationsMax": 10000, "dt": 1.0}},
     "Kappa 4 (F820k600, Worms and loops)":
     { "params": { "F": 0.082, "k": 0.06, "IterationsMax": 20000, "dt": 1.0}},
     "Kappa 5 (F460k630, Worms join into maze)":
     { "params": { "F": 0.046, "k": 0.063, "IterationsMax": 10000, "dt": 1.0}},
-    "Lambda (F300k630, Self-replicating pots)":
+    "Rho/Kappa (F820k590, Precritical bubbles)":
+    { "params": { "F": 0.082, "k": 0.059, "IterationsMax": 10000, "dt": 1.0}},
+    "Lambda (F300k630, Self-replicating spots)":
     { "params": { "F": 0.03, "k": 0.063, "IterationsMax": 10000, "dt": 0.5}},
-    "Mu 1 (F460k650, Spots, Worms from Spots)":
-    { "params": { "F": 0.046, "k": 0.065, "IterationsMax": 10000, "dt": 1.0}},
+    "Mu 1 (F580k650, Worms)":
+    { "params": { "F": 0.058, "k": 0.065, "IterationsMax": 10000, "dt": 1.0}},
     "Mu 2 (F580k650, Spots turn into worms, all spots)":
     { "params": { "F": 0.058, "k": 0.065, "IterationsMax": 10000, "dt": 1.0}},
+    "Nice 1 (F425k632)":
+    { "params": { "F": 0.0425, "k": 0.0632, "IterationsMax": 8000, "dt": 0.3}},
     "Nu (F740k640, Stable solitons)":
     { "params": { "F": 0.074, "k": 0.064, "IterationsMax": 10000, "dt": 1.0}},
     "Pi 1 (F620k610, Stripes, spots, negative)     ":
     { "params": { "F": 0.062, "k": 0.061, "IterationsMax": 10000, "dt": 1.0}},
-    "Pi 2 (F620k609, U-Skate)":
+    "Pi 2 (F620k609, U-Skate world)":
     { "params": { "F": 0.062, "k": 0.0609, "IterationsMax": 15000, "dt": 0.5}},
     "Rho 1 (F900k590, Crosses, spots)":
     { "params": { "F": 0.090, "k": 0.059, "IterationsMax": 10000, "dt": 0.5}},
@@ -80,7 +80,7 @@ PRESET_RD_VALUES = {
     { "params": { "F": 0.102, "k": 0.055, "IterationsMax": 10000, "dt": 1.0}},
     "Rho 3 (F980k570, Bubbles)":
     { "params": { "F": 0.098, "k": 0.057, "IterationsMax": 10000, "dt": 1.0}},
-    "Sigma 1 (F900k570, Bubbles, breaking connections)":
+    "Sigma 1 (F900k570, Bubbles)":
     { "params": { "F": 0.090, "k": 0.057, "IterationsMax": 10000, "dt": 1.0}},
     "Sigma 2 (F980k555, Negative Bubbles)":
     { "params": { "F": 0.098, "k": 0.0555, "IterationsMax": 10000, "dt": 1.0}},
@@ -90,8 +90,8 @@ PRESET_RD_VALUES = {
     { "params": { "F": 0.030, "k": 0.0565, "IterationsMax": 10000, "dt": 0.5}},
     "Theta 2 (F370k600, Fingerprints)":
     { "params": { "F": 0.037, "k": 0.06, "IterationsMax": 10000, "dt": 0.5}},
-    "Xi (F140k470, Waves, fluctuating)":
-    { "params": { "F": 0.014, "k": 0.047, "IterationsMax": 10000, "dt": 0.5}},
+    "Xi (F140k450, Waves)":
+    { "params": { "F": 0.014, "k": 0.045, "IterationsMax": 10000, "dt": 0.5}},
     "Zeta 1 (F260k590, Spots, fluctuating)":
     { "params": { "F": 0.026, "k": 0.059, "IterationsMax": 10000, "dt": 0.5}},
     "Zeta 2 (F250k600, Pulsating solitons)":
@@ -113,7 +113,7 @@ PRESET_SS_VALUES = {
     'ExplosiveInstability': { 'Sigma': 7.5, 'Alpha': 3.5, 'IterationsMax': 20, 'NormLoop': 'True'},
 }
 
-SIZE_VALUES = [ 'Big', 'Small', 'Medium', 'Big', 'Large'] 
+SIZE_VALUES = [ 'Medium', 'Small', 'Medium', 'Big', 'Large'] 
 
 WIDTH_VALUES = [ 500, 10, 50, 100, 200, 250, 256, 300, 400, 500, 600,
                  700, 800, 900, 1000, 1200]
@@ -570,6 +570,9 @@ def trimCenterName( name):
     return name
 
 class ClickableThumbnail(QLabel):
+    """
+    used by mandelbrotPlaces.py
+    """
     clickedMbLeft = pyqtSignal(str)  # Emit the image path
     clickedMbRight = pyqtSignal(str)  # Emit the image path
     clickedMbMiddle = pyqtSignal(str)  # Emit the image path
@@ -591,19 +594,19 @@ class ClickableThumbnail(QLabel):
         return
     
     def enterEvent(self, event):
-        #print("Hover enter: %s, text %s" %
+        #print("+++Hover enter: %s, text %s" %
         #       (self.image_path, self.parent.path2Lbl[ self.image_path].text()))
         # call your callback here
-        if self.parent.path2Lbl is not None:
-            self.parent.path2Lbl[ self.image_path].setStyleSheet( "QLabel { color: yellow; font-family: Consolas, monospace;font-size: 10pt; }")
+        #if self.parent.path2Lbl is not None:
+        #    self.parent.path2Lbl[ self.image_path].setStyleSheet( "QLabel { color: yellow; font-family: Consolas, monospace;font-size: 10pt; }")
         event.accept()
         
     
     def leaveEvent(self, event):
-        #print("Hover leave:", self.image_path)
+        #print("+++Hover leave:", self.image_path)
         # call your callback here
-        if self.parent.path2Lbl is not None:
-            self.parent.path2Lbl[ self.image_path].setStyleSheet( "QLabel { color: blue; font-family: Consolas, monospace;font-size: 10pt; }")
+        #if self.parent.path2Lbl is not None:
+        #    self.parent.path2Lbl[ self.image_path].setStyleSheet( "QLabel { color: blue; font-family: Consolas, monospace;font-size: 10pt; }")
 
         event.accept()
 
@@ -616,7 +619,7 @@ class JpgViewer(QWidget):
     def __init__(self, fileName = None, parent=None):
         super().__init__(parent)
 
-        self.labelFk = ClickableLabel( self)
+        self.labelFk = ClickableImageLabel( self) # contains the whole image
         self.name = "JpgViewer"
         self.layout = QVBoxLayout()
         self.layout.addWidget(self.labelFk)
@@ -633,7 +636,7 @@ class JpgViewer(QWidget):
         self.labelFk.setMinimumSize(1, 1)
         self.labelFk.setScaledContents(True)
         #self.resize( 450, 450)
-
+        # used in mandelbrotPlaces for clearing the path strings
         self.arrFkPath = []
         
         self.prepareStatusBar()
@@ -700,10 +703,11 @@ class JpgViewer(QWidget):
 
     def addFkPath( self, path, F, k):
         # +++
-        temp = ClickableLabel( self)
-        #temp.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        #print( "JpgViewer.addFkPath: path %s" % path)
+        temp = QLabel( self)
+        temp.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         #temp.setFont(QFont('Arial', 10))
-        temp.setStyleSheet( "QLabel { color: blue; font-family: Consolas, monospace;font-size: 10pt; }")
+        temp.setStyleSheet( "QLabel { color: white; font-family: Consolas, monospace;font-size: 10pt; }")
         temp.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
         temp.setText( path)
         temp.adjustSize()
@@ -755,15 +759,15 @@ class JpgViewer(QWidget):
         self.ymax = 0.113
         return
     
-class ClickableLabel(QLabel):
-    clicked = pyqtSignal( float, float)   # x, y in label coordinates
+class ClickableImageLabel(QLabel):
+    clickedImageLabel = pyqtSignal( float, float)   # x, y in label coordinates
     moved = pyqtSignal( float, float)   # x, y in label coordinates
 
     def __init__( self, parent):
 
         super().__init__(parent)
         self.parent = parent
-        self.name = "ClickableLabel"
+        self.name = "ClickableImageLabel"
         #self.setMouseTracking(True) enables move event
         self.cursor_pos = None
 
@@ -778,6 +782,7 @@ class ClickableLabel(QLabel):
     
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
+            print( "utils.ClickableImageLabel: mousePressEvent")
             x = event.pos().x()
             xtemp = x/float( self.parent.w)*\
                 (self.parent.xmax - self.parent.xmin) + self.parent.xmin
@@ -787,8 +792,7 @@ class ClickableLabel(QLabel):
                 (self.parent.ymax - self.parent.ymin) + self.parent.ymin
             self.FkMarker = event.pos()
             self.update()
-            
-            self.clicked.emit( xtemp, ytemp)
+            self.clickedImageLabel.emit( xtemp, ytemp)
         elif event.button() == Qt.RightButton:
             self.FkMarker = None
             self.update()
@@ -1075,6 +1079,9 @@ class ColorPars( QWidget):
 
         self.norm = NORM_VALUES[0]        
         self.normPar = NORMPAR_VALUES[0]
+        self.vmin = 0
+        self.vmax = 1023
+        self.shaded = "False"
         
         self.flagReversed = "False"
         self.flagCyclic = "False"
@@ -1113,9 +1120,15 @@ def formatThumbLabel( path):
             argout = temp[-1]
         return argout
 #
-# fName: ./places/DynOp_46f17cef.png
-#
+# 
+# 
 def handleFeedAndKillRate( fName, viewerFk):
+    """
+    fName: ./places/DynOp_46f17cef.png
+    called from mandelbrotPlaces.py 
+    """
+    #print( "utils.handelFeedAndKillRate: fName %s" % fName)
+    
     image = Image.open(fName)
     hsh = image.info
     image.close()

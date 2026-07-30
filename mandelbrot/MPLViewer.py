@@ -39,8 +39,7 @@ VIEWER_Attrs = METADATA_MEMBERS + \
 
 class Viewer(QWidget):
     """
-    High‑performance PyQtGraph viewer for Mandelbrot / Gray‑Scott fields.
-    Drop‑in replacement for your matplotlib imshow pipeline.
+    PyQtGraph viewer for Mandelbrot / Gray‑Scott fields.
     """
     clickedMB1 = pyqtSignal(float, float)
     clickedShiftMB1 = pyqtSignal( int, int, float, float, str)
@@ -119,6 +118,7 @@ class Viewer(QWidget):
         if they have been defined
         """
         #print( "mandelbrotSetWidget.__setattr__: name %s, value %s" % (name, value))
+            
         if name in VIEWER_Attrs: \
             super( Viewer, self).__setattr__(name, value)
         else:
@@ -295,11 +295,20 @@ class Viewer(QWidget):
             sys.exit( 255)
         return normFunc
 
-    def setResetMarker( self):
-        
-        if self.parent.parent.deltaM < 2: 
+    def setResetMarker( self, x = None, y = None):
+
+        flag = False
+        if x is None:
+            x = self.parent.parent.cxM
+            y = self.parent.parent.cyM
+        else:
+            x = x
+            y = y
+            flag = True
+            
+        if flag or self.parent.parent.deltaM < 2: 
             self.resetMarker.set( text = '+',
-                                  x = self.parent.parent.cxM, y = self.parent.parent.cyM,
+                                  x = x, y = y,
                                   transform = self.ax.transData)
             self.canvas.draw()
         return 
@@ -314,6 +323,11 @@ class Viewer(QWidget):
     def setResetMarkerColor( self, rmColor):
         #print( "%s.setResetMarkerColor: %s" % ( self.name, rmColor))
         self.resetMarker.set_color( rmColor)
+        return 
+
+    def setResetMarkerText( self, text):
+        #print( "%s.setResetMarkerColor: %s" % ( self.name, rmColor))
+        self.resetMarker.set_text( text)
         return 
 
     def setWorldRect(self):
@@ -370,17 +384,17 @@ class Viewer(QWidget):
                                           color='white',
                                           #fontweight = 'semibold', 
                                           ha='center',
-                                          va = 'top', 
+                                          va = 'center', 
                                           size = 20)
 
         # Titel
-        #self.textTitle = self.fig.text(
-        #    0.02, 0.99,
-        #    r'$z_{n+1} = z_n^2 + c, z_0 = 0$',
-        #    color='white', fontname='monospace', size=12,
-        #    ha='left', va='top',
-        #    bbox=dict(fill=False, edgecolor='white', linewidth=1)
-        #)
+        self.textTitle = self.fig.text(
+            0.02, 0.99,
+            r'$z_{n+1} = z_n^2 + c, z_0 = 0$',
+            color='white', fontname='monospace', size=12,
+            ha='left', va='top',
+            bbox=dict(fill=False, edgecolor='white', linewidth=1)
+        )
         return
 
     def findFigSizes( self): 
@@ -479,23 +493,19 @@ class Viewer(QWidget):
         return
 
     def setDebugColoring( self, temp):
-        #print( "%s.setDebugColoring: flag %s" % ( self.name, repr( temp)))
-        if temp: 
-            self.debugColoring = "True"
-        else:
-            self.debugColoring = "False"
+        self.debugColoring = temp
         return
     
     def createDebugColoringOutput( self, M, image):
 
-        #print( "%s.createDebugColoringOutput, title %s, flag %s" % ( self.name, self.parent.title, repr( self.debugColoring)))
+        #print( "%s.createDebugColoringOutput, title %s" % ( self.name, self.parent.title))
 
-        if self.debugColoring == "False":
+        if not self.debugColoring:
             print( "%s.createDebugColoringOutput early return" % ( self.name))
             return 
 
         if self.axDebugColoring is None: 
-            print( "%s.createDebugColoringOutput: creating axes" % self.name) 
+            #print( "%s.createDebugColoringOutput: creating axes" % self.name) 
             self.axDebugColoring = [self.fig.add_subplot(4, 1, i+1) for i in range(4)]        
         
         self.axDebugColoring[0].clear()
@@ -607,10 +617,7 @@ class Viewer(QWidget):
             self.image.changed()
             self.canvas.draw()
 
-            if self.debugColoring == "True":
-                self.coloringOutput.emit( M, self.image)
-            else: 
-                self.parent.parent.viewerDebugColoring.mpl.hide()
+            self.coloringOutput.emit( M, self.image)
 
         if hasattr( self.parent.parent, "deltaM"):
             self.deltaLbl.emit( "Delta: %.2e" % self.parent.parent.deltaM)
@@ -619,91 +626,3 @@ class Viewer(QWidget):
         self.app.processEvents()
         return 
 
-    def updateImageNew(self, M):
-
-        if self.fig is None:
-            return
-
-        if self.parent.parent.name == "MBSMainWindow":
-            x0 = self.parent.parent.cxM - self.parent.parent.deltaM/2.
-            x1 = self.parent.parent.cxM + self.parent.parent.deltaM/2.
-            y0 = self.parent.parent.cyM - self.parent.parent.deltaM/2.
-            y1 = self.parent.parent.cyM + self.parent.parent.deltaM/2.
-        else:
-            x0, x1, y0, y1 = 0, 1, 0, 1
-
-        extentArr = [x0, x1, y0, y1]
-
-        self.ax.set_xlim([x0, x1])
-        self.ax.set_ylim([y0, y1])
-
-        normFunc = self.getNormFunc(M)
-
-        if self.colorPars.shaded == 'True':
-
-            # 1. Norm auf Rohdaten
-            M_norm = normFunc(M)
-            
-            # 2. Colormap anwenden (RGB)
-            cmap = plt.get_cmap(self.colorPars.colorMap)
-            rgb = cmap(M_norm)[..., :3]   # nur RGB
-            
-            # 3. Shading anwenden
-            light = colors.LightSource(
-                azdeg=self.colorPars.azDeg,
-                altdeg=self.colorPars.altDeg
-            )
-            
-            M_display = light.shade_rgb(
-                rgb,
-                M,   # Höhenfeld
-                vert_exag=self.colorPars.vert_exag,
-                blend_mode=self.colorPars.blendMode
-            )
-            
-            # Shading erzeugt fertiges RGB → keine Norm/Cmap mehr im imshow
-            cmapTemp = None
-            normTemp = None
-
-        else:
-            # Kein Shading → normale Darstellung
-            M_display = M
-            cmapTemp = self.colorPars.colorMap
-            normTemp = normFunc
-
-        if self.image is None:
-            self.ax.set_axis_off()
-
-            self.image = self.ax.imshow(
-                M_display,
-                origin='lower',
-                cmap=cmapTemp,
-                norm=normTemp,
-                extent=extentArr,
-                interpolation=self.colorPars.interpolation,
-                aspect='equal'
-            )
-
-        else:
-            # Reihenfolge ist wichtig!
-            self.image.set_extent(extentArr)
-            self.image.set_interpolation(self.colorPars.interpolation)
-            self.image.set_data(M_display)
-            
-            if self.colorPars.shaded != 'True':
-                self.image.set_norm(normFunc)
-                self.image.set_cmap(self.colorPars.colorMap)
-                
-            self.image.changed()
-            self.canvas.draw()
-
-        if self.debugColoring == "True":
-            self.coloringOutput.emit(M, self.image)
-        else:
-            self.parent.parent.viewerDebugColoring.mpl.hide()
-
-        if hasattr(self.parent.parent, "deltaM"):
-            self.deltaLbl.emit("Delta: %.2e" % self.parent.parent.deltaM)
-
-        self.canvas.draw()
-        self.app.processEvents()

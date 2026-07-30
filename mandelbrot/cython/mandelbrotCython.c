@@ -18730,9 +18730,9 @@ static void __pyx_f_16mandelbrotCython_mandel_row(int __pyx_v_i, int __pyx_v_wid
 /* "mandelbrotCython.pyx":56
  * 
  * 
- * def compute_mandelbrot(int width, int height,             # <<<<<<<<<<<<<<
- *                        double xmin, double xmax,
- *                        double ymin, double ymax,
+ * def compute_mandelbrot( int width, int height, double xmin, double xmax,             # <<<<<<<<<<<<<<
+ *                         double ymin, double ymax, int max_iter, double horizon):
+ *     """
 */
 
 /* Python wrapper */
@@ -18743,7 +18743,8 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-static PyMethodDef __pyx_mdef_16mandelbrotCython_1compute_mandelbrot = {"compute_mandelbrot", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_16mandelbrotCython_1compute_mandelbrot, __Pyx_METH_FASTCALL|METH_KEYWORDS, 0};
+PyDoc_STRVAR(__pyx_doc_16mandelbrotCython_compute_mandelbrot, "\n    cython code to calculate the mandelbrot set. Uses prange() to\n    parallelize computation. \n    ");
+static PyMethodDef __pyx_mdef_16mandelbrotCython_1compute_mandelbrot = {"compute_mandelbrot", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_16mandelbrotCython_1compute_mandelbrot, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_16mandelbrotCython_compute_mandelbrot};
 static PyObject *__pyx_pw_16mandelbrotCython_1compute_mandelbrot(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
@@ -18846,12 +18847,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
     }
     __pyx_v_width = __Pyx_PyLong_As_int(values[0]); if (unlikely((__pyx_v_width == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L3_error)
     __pyx_v_height = __Pyx_PyLong_As_int(values[1]); if (unlikely((__pyx_v_height == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L3_error)
-    __pyx_v_xmin = __Pyx_PyFloat_AsDouble(values[2]); if (unlikely((__pyx_v_xmin == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 57, __pyx_L3_error)
-    __pyx_v_xmax = __Pyx_PyFloat_AsDouble(values[3]); if (unlikely((__pyx_v_xmax == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 57, __pyx_L3_error)
-    __pyx_v_ymin = __Pyx_PyFloat_AsDouble(values[4]); if (unlikely((__pyx_v_ymin == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 58, __pyx_L3_error)
-    __pyx_v_ymax = __Pyx_PyFloat_AsDouble(values[5]); if (unlikely((__pyx_v_ymax == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 58, __pyx_L3_error)
-    __pyx_v_max_iter = __Pyx_PyLong_As_int(values[6]); if (unlikely((__pyx_v_max_iter == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 59, __pyx_L3_error)
-    __pyx_v_horizon = __Pyx_PyFloat_AsDouble(values[7]); if (unlikely((__pyx_v_horizon == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 59, __pyx_L3_error)
+    __pyx_v_xmin = __Pyx_PyFloat_AsDouble(values[2]); if (unlikely((__pyx_v_xmin == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L3_error)
+    __pyx_v_xmax = __Pyx_PyFloat_AsDouble(values[3]); if (unlikely((__pyx_v_xmax == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 56, __pyx_L3_error)
+    __pyx_v_ymin = __Pyx_PyFloat_AsDouble(values[4]); if (unlikely((__pyx_v_ymin == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 57, __pyx_L3_error)
+    __pyx_v_ymax = __Pyx_PyFloat_AsDouble(values[5]); if (unlikely((__pyx_v_ymax == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 57, __pyx_L3_error)
+    __pyx_v_max_iter = __Pyx_PyLong_As_int(values[6]); if (unlikely((__pyx_v_max_iter == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 57, __pyx_L3_error)
+    __pyx_v_horizon = __Pyx_PyFloat_AsDouble(values[7]); if (unlikely((__pyx_v_horizon == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 57, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
@@ -18905,34 +18906,34 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("compute_mandelbrot", 0);
 
-  /* "mandelbrotCython.pyx":61
- *                        int max_iter, double horizon):
- * 
+  /* "mandelbrotCython.pyx":62
+ *     parallelize computation.
+ *     """
  *     cdef double[:, :] zAbs = np.zeros((height, width), dtype=np.float64)             # <<<<<<<<<<<<<<
  *     cdef int[:, :] image = np.zeros((height, width), dtype=np.int32)
  * 
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  __pyx_t_3 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_6 = PyTuple_New(2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_6 = PyTuple_New(2); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_GIVEREF(__pyx_t_3);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_6, 0, __pyx_t_3) != (0)) __PYX_ERR(0, 61, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_6, 0, __pyx_t_3) != (0)) __PYX_ERR(0, 62, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_5);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_6, 1, __pyx_t_5) != (0)) __PYX_ERR(0, 61, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_6, 1, __pyx_t_5) != (0)) __PYX_ERR(0, 62, __pyx_L1_error);
   __pyx_t_3 = 0;
   __pyx_t_5 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __pyx_t_7 = 1;
@@ -18949,52 +18950,52 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_2, __pyx_t_6};
-    __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 61, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 62, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_3, __pyx_t_5, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 61, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_3, __pyx_t_5, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 62, __pyx_L1_error)
     __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_4, __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_5);
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 61, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 62, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
-  __pyx_t_8 = __Pyx_PyObject_to_MemoryviewSlice_dsds_double(__pyx_t_1, PyBUF_WRITABLE); if (unlikely(!__pyx_t_8.memview)) __PYX_ERR(0, 61, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyObject_to_MemoryviewSlice_dsds_double(__pyx_t_1, PyBUF_WRITABLE); if (unlikely(!__pyx_t_8.memview)) __PYX_ERR(0, 62, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_zAbs = __pyx_t_8;
   __pyx_t_8.memview = NULL;
   __pyx_t_8.data = NULL;
 
-  /* "mandelbrotCython.pyx":62
- * 
+  /* "mandelbrotCython.pyx":63
+ *     """
  *     cdef double[:, :] zAbs = np.zeros((height, width), dtype=np.float64)
  *     cdef int[:, :] image = np.zeros((height, width), dtype=np.int32)             # <<<<<<<<<<<<<<
  * 
  *     cdef double dx = (xmax - xmin) / width
 */
   __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-  __pyx_t_5 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_2 = PyTuple_New(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __pyx_t_2 = PyTuple_New(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_GIVEREF(__pyx_t_5);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 0, __pyx_t_5) != (0)) __PYX_ERR(0, 62, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 0, __pyx_t_5) != (0)) __PYX_ERR(0, 63, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_6);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 1, __pyx_t_6) != (0)) __PYX_ERR(0, 62, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 1, __pyx_t_6) != (0)) __PYX_ERR(0, 63, __pyx_L1_error);
   __pyx_t_5 = 0;
   __pyx_t_6 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_int32); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_int32); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __pyx_t_7 = 1;
@@ -19011,25 +19012,25 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_t_2};
-    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 62, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 63, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_5, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 62, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_5, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 63, __pyx_L1_error)
     __pyx_t_1 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_3, __pyx_callargs+__pyx_t_7, (2-__pyx_t_7) | (__pyx_t_7*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_6);
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 62, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 63, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
-  __pyx_t_9 = __Pyx_PyObject_to_MemoryviewSlice_dsds_int(__pyx_t_1, PyBUF_WRITABLE); if (unlikely(!__pyx_t_9.memview)) __PYX_ERR(0, 62, __pyx_L1_error)
+  __pyx_t_9 = __Pyx_PyObject_to_MemoryviewSlice_dsds_int(__pyx_t_1, PyBUF_WRITABLE); if (unlikely(!__pyx_t_9.memview)) __PYX_ERR(0, 63, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_image = __pyx_t_9;
   __pyx_t_9.memview = NULL;
   __pyx_t_9.data = NULL;
 
-  /* "mandelbrotCython.pyx":64
+  /* "mandelbrotCython.pyx":65
  *     cdef int[:, :] image = np.zeros((height, width), dtype=np.int32)
  * 
  *     cdef double dx = (xmax - xmin) / width             # <<<<<<<<<<<<<<
@@ -19038,7 +19039,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
 */
   __pyx_v_dx = ((__pyx_v_xmax - __pyx_v_xmin) / ((double)__pyx_v_width));
 
-  /* "mandelbrotCython.pyx":65
+  /* "mandelbrotCython.pyx":66
  * 
  *     cdef double dx = (xmax - xmin) / width
  *     cdef double dy = (ymax - ymin) / height             # <<<<<<<<<<<<<<
@@ -19047,7 +19048,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
 */
   __pyx_v_dy = ((__pyx_v_ymax - __pyx_v_ymin) / ((double)__pyx_v_height));
 
-  /* "mandelbrotCython.pyx":66
+  /* "mandelbrotCython.pyx":67
  *     cdef double dx = (xmax - xmin) / width
  *     cdef double dy = (ymax - ymin) / height
  *     cdef double horizon2 = horizon * horizon             # <<<<<<<<<<<<<<
@@ -19056,9 +19057,9 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
 */
   __pyx_v_horizon2 = (__pyx_v_horizon * __pyx_v_horizon);
 
-  /* "mandelbrotCython.pyx":71
- *     cdef double y
- * 
+  /* "mandelbrotCython.pyx":83
+ *     This is why mandel_row() is needed
+ *     """
  *     with nogil:             # <<<<<<<<<<<<<<
  *         for i in prange(height, schedule='static'):
  *             y = ymin + dy * i
@@ -19069,8 +19070,8 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
       __Pyx_FastGIL_Remember();
       /*try:*/ {
 
-        /* "mandelbrotCython.pyx":72
- * 
+        /* "mandelbrotCython.pyx":84
+ *     """
  *     with nogil:
  *         for i in prange(height, schedule='static'):             # <<<<<<<<<<<<<<
  *             y = ymin + dy * i
@@ -19098,7 +19099,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
                         {
                             __pyx_v_i = (int)(0 + 1 * __pyx_t_11);
 
-                            /* "mandelbrotCython.pyx":73
+                            /* "mandelbrotCython.pyx":85
  *     with nogil:
  *         for i in prange(height, schedule='static'):
  *             y = ymin + dy * i             # <<<<<<<<<<<<<<
@@ -19107,7 +19108,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
 */
                             __pyx_v_y = (__pyx_v_ymin + (__pyx_v_dy * __pyx_v_i));
 
-                            /* "mandelbrotCython.pyx":74
+                            /* "mandelbrotCython.pyx":86
  *         for i in prange(height, schedule='static'):
  *             y = ymin + dy * i
  *             mandel_row(i, width, xmin, dx, y,             # <<<<<<<<<<<<<<
@@ -19128,9 +19129,9 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
         #endif
       }
 
-      /* "mandelbrotCython.pyx":71
- *     cdef double y
- * 
+      /* "mandelbrotCython.pyx":83
+ *     This is why mandel_row() is needed
+ *     """
  *     with nogil:             # <<<<<<<<<<<<<<
  *         for i in prange(height, schedule='static'):
  *             y = ymin + dy * i
@@ -19145,7 +19146,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
       }
   }
 
-  /* "mandelbrotCython.pyx":78
+  /* "mandelbrotCython.pyx":90
  *                        image, zAbs)
  * 
  *     return np.asarray(image), np.sqrt(np.asarray(zAbs))             # <<<<<<<<<<<<<<
@@ -19154,12 +19155,12 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
 */
   __Pyx_XDECREF(__pyx_r);
   __pyx_t_3 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_asarray); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_asarray); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_v_image, 2, (PyObject *(*)(char *)) __pyx_memview_get_int, (int (*)(char *, PyObject *)) __pyx_memview_set_int, 0);; if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_v_image, 2, (PyObject *(*)(char *)) __pyx_memview_get_int, (int (*)(char *, PyObject *)) __pyx_memview_set_int, 0);; if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __pyx_t_7 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -19179,22 +19180,22 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
     __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 78, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 90, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_sqrt); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_sqrt); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
-  __pyx_t_14 = __Pyx_PyObject_GetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_asarray); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_14 = __Pyx_PyObject_GetAttrStr(__pyx_t_13, __pyx_mstate_global->__pyx_n_u_asarray); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_14);
   __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
-  __pyx_t_13 = __pyx_memoryview_fromslice(__pyx_v_zAbs, 2, (PyObject *(*)(char *)) __pyx_memview_get_double, (int (*)(char *, PyObject *)) __pyx_memview_set_double, 0);; if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_13 = __pyx_memoryview_fromslice(__pyx_v_zAbs, 2, (PyObject *(*)(char *)) __pyx_memview_get_double, (int (*)(char *, PyObject *)) __pyx_memview_set_double, 0);; if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_13);
   __pyx_t_7 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -19214,7 +19215,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
     __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 78, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 90, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
   }
   __pyx_t_7 = 1;
@@ -19235,15 +19236,15 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 78, __pyx_L1_error)
+    if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 90, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
   }
-  __pyx_t_2 = PyTuple_New(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 78, __pyx_L1_error)
+  __pyx_t_2 = PyTuple_New(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 90, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_GIVEREF(__pyx_t_1);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 0, __pyx_t_1) != (0)) __PYX_ERR(0, 78, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 0, __pyx_t_1) != (0)) __PYX_ERR(0, 90, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_5);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 1, __pyx_t_5) != (0)) __PYX_ERR(0, 78, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 1, __pyx_t_5) != (0)) __PYX_ERR(0, 90, __pyx_L1_error);
   __pyx_t_1 = 0;
   __pyx_t_5 = 0;
   __pyx_r = __pyx_t_2;
@@ -19253,9 +19254,9 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
   /* "mandelbrotCython.pyx":56
  * 
  * 
- * def compute_mandelbrot(int width, int height,             # <<<<<<<<<<<<<<
- *                        double xmin, double xmax,
- *                        double ymin, double ymax,
+ * def compute_mandelbrot( int width, int height, double xmin, double xmax,             # <<<<<<<<<<<<<<
+ *                         double ymin, double ymax, int max_iter, double horizon):
+ *     """
 */
 
   /* function exit code */
@@ -19280,7 +19281,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_compute_mandelbrot(CYTHON_UNUSED Py
   return __pyx_r;
 }
 
-/* "mandelbrotCython.pyx":154
+/* "mandelbrotCython.pyx":166
  * from libc.math cimport fabs
  * 
  * def compute_julia(np.ndarray[np.float64_t, ndim=2] real_grid,             # <<<<<<<<<<<<<<
@@ -19332,67 +19333,67 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_real_grid,&__pyx_mstate_global->__pyx_n_u_imag_grid,&__pyx_mstate_global->__pyx_n_u_c_real,&__pyx_mstate_global->__pyx_n_u_c_imag,&__pyx_mstate_global->__pyx_n_u_max_iter,&__pyx_mstate_global->__pyx_n_u_horizon,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 154, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 166, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 154, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 166, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  5:
         values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 154, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 166, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  4:
         values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 154, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 166, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  3:
         values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 154, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 166, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 154, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 166, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 154, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 166, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "compute_julia", 0) < (0)) __PYX_ERR(0, 154, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "compute_julia", 0) < (0)) __PYX_ERR(0, 166, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 6; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("compute_julia", 1, 6, 6, i); __PYX_ERR(0, 154, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("compute_julia", 1, 6, 6, i); __PYX_ERR(0, 166, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 6)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 154, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 166, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 154, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 166, __pyx_L3_error)
       values[2] = __Pyx_ArgRef_FASTCALL(__pyx_args, 2);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 154, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[2])) __PYX_ERR(0, 166, __pyx_L3_error)
       values[3] = __Pyx_ArgRef_FASTCALL(__pyx_args, 3);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 154, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[3])) __PYX_ERR(0, 166, __pyx_L3_error)
       values[4] = __Pyx_ArgRef_FASTCALL(__pyx_args, 4);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 154, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[4])) __PYX_ERR(0, 166, __pyx_L3_error)
       values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 154, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 166, __pyx_L3_error)
     }
     __pyx_v_real_grid = ((PyArrayObject *)values[0]);
     __pyx_v_imag_grid = ((PyArrayObject *)values[1]);
-    __pyx_v_c_real = __Pyx_PyFloat_AsDouble(values[2]); if (unlikely((__pyx_v_c_real == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 156, __pyx_L3_error)
-    __pyx_v_c_imag = __Pyx_PyFloat_AsDouble(values[3]); if (unlikely((__pyx_v_c_imag == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 156, __pyx_L3_error)
-    __pyx_v_max_iter = __Pyx_PyLong_As_int(values[4]); if (unlikely((__pyx_v_max_iter == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 157, __pyx_L3_error)
+    __pyx_v_c_real = __Pyx_PyFloat_AsDouble(values[2]); if (unlikely((__pyx_v_c_real == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 168, __pyx_L3_error)
+    __pyx_v_c_imag = __Pyx_PyFloat_AsDouble(values[3]); if (unlikely((__pyx_v_c_imag == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 168, __pyx_L3_error)
+    __pyx_v_max_iter = __Pyx_PyLong_As_int(values[4]); if (unlikely((__pyx_v_max_iter == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 169, __pyx_L3_error)
     __pyx_v_horizon = values[5];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("compute_julia", 1, 6, 6, __pyx_nargs); __PYX_ERR(0, 154, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("compute_julia", 1, 6, 6, __pyx_nargs); __PYX_ERR(0, 166, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -19403,8 +19404,8 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_real_grid), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "real_grid", 0))) __PYX_ERR(0, 154, __pyx_L1_error)
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_imag_grid), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "imag_grid", 0))) __PYX_ERR(0, 155, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_real_grid), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "real_grid", 0))) __PYX_ERR(0, 166, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_imag_grid), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "imag_grid", 0))) __PYX_ERR(0, 167, __pyx_L1_error)
   __pyx_r = __pyx_pf_16mandelbrotCython_2compute_julia(__pyx_self, __pyx_v_real_grid, __pyx_v_imag_grid, __pyx_v_c_real, __pyx_v_c_imag, __pyx_v_max_iter, __pyx_v_horizon);
 
   /* function exit code */
@@ -19490,36 +19491,36 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
   __pyx_pybuffernd_imag_grid.rcbuffer = &__pyx_pybuffer_imag_grid;
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_real_grid.rcbuffer->pybuffer, (PyObject*)__pyx_v_real_grid, &__Pyx_TypeInfo_nn___pyx_t_5numpy_float64_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 154, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_real_grid.rcbuffer->pybuffer, (PyObject*)__pyx_v_real_grid, &__Pyx_TypeInfo_nn___pyx_t_5numpy_float64_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 166, __pyx_L1_error)
   }
   __pyx_pybuffernd_real_grid.diminfo[0].strides = __pyx_pybuffernd_real_grid.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_real_grid.diminfo[0].shape = __pyx_pybuffernd_real_grid.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_real_grid.diminfo[1].strides = __pyx_pybuffernd_real_grid.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_real_grid.diminfo[1].shape = __pyx_pybuffernd_real_grid.rcbuffer->pybuffer.shape[1];
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_imag_grid.rcbuffer->pybuffer, (PyObject*)__pyx_v_imag_grid, &__Pyx_TypeInfo_nn___pyx_t_5numpy_float64_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 154, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_imag_grid.rcbuffer->pybuffer, (PyObject*)__pyx_v_imag_grid, &__Pyx_TypeInfo_nn___pyx_t_5numpy_float64_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 166, __pyx_L1_error)
   }
   __pyx_pybuffernd_imag_grid.diminfo[0].strides = __pyx_pybuffernd_imag_grid.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_imag_grid.diminfo[0].shape = __pyx_pybuffernd_imag_grid.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_imag_grid.diminfo[1].strides = __pyx_pybuffernd_imag_grid.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_imag_grid.diminfo[1].shape = __pyx_pybuffernd_imag_grid.rcbuffer->pybuffer.shape[1];
 
-  /* "mandelbrotCython.pyx":159
+  /* "mandelbrotCython.pyx":171
  *                   int max_iter, horizon):
  * 
  *     cdef int height = real_grid.shape[0]             # <<<<<<<<<<<<<<
  *     cdef int width = real_grid.shape[1]
  *     cdef np.ndarray[np.int32_t, ndim=2] output = np.zeros((height, width), dtype=np.int32)
 */
-  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_real_grid)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 159, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_real_grid)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 171, __pyx_L1_error)
   __pyx_v_height = (__pyx_t_1[0]);
 
-  /* "mandelbrotCython.pyx":160
+  /* "mandelbrotCython.pyx":172
  * 
  *     cdef int height = real_grid.shape[0]
  *     cdef int width = real_grid.shape[1]             # <<<<<<<<<<<<<<
  *     cdef np.ndarray[np.int32_t, ndim=2] output = np.zeros((height, width), dtype=np.int32)
  *     cdef np.ndarray[np.float64_t, ndim=2] zAbs = np.zeros((height, width), dtype=np.float64)
 */
-  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_real_grid)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 160, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_real_grid)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 172, __pyx_L1_error)
   __pyx_v_width = (__pyx_t_1[1]);
 
-  /* "mandelbrotCython.pyx":161
+  /* "mandelbrotCython.pyx":173
  *     cdef int height = real_grid.shape[0]
  *     cdef int width = real_grid.shape[1]
  *     cdef np.ndarray[np.int32_t, ndim=2] output = np.zeros((height, width), dtype=np.int32)             # <<<<<<<<<<<<<<
@@ -19527,26 +19528,26 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
  * 
 */
   __pyx_t_3 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 173, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 173, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 173, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 173, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = PyTuple_New(2); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_7 = PyTuple_New(2); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 173, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_GIVEREF(__pyx_t_4);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 0, __pyx_t_4) != (0)) __PYX_ERR(0, 161, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 0, __pyx_t_4) != (0)) __PYX_ERR(0, 173, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_6);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 1, __pyx_t_6) != (0)) __PYX_ERR(0, 161, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 1, __pyx_t_6) != (0)) __PYX_ERR(0, 173, __pyx_L1_error);
   __pyx_t_4 = 0;
   __pyx_t_6 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 173, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_int32); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_int32); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 173, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __pyx_t_8 = 1;
@@ -19563,31 +19564,31 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_3, __pyx_t_7};
-    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 161, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 173, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_4, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 161, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_4, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 173, __pyx_L1_error)
     __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_5, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_6);
     __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 161, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 173, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 161, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 173, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_output.rcbuffer->pybuffer, (PyObject*)((PyArrayObject *)__pyx_t_2), &__Pyx_TypeInfo_nn___pyx_t_5numpy_int32_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) {
       __pyx_v_output = ((PyArrayObject *)Py_None); __Pyx_INCREF(Py_None); __pyx_pybuffernd_output.rcbuffer->pybuffer.buf = NULL;
-      __PYX_ERR(0, 161, __pyx_L1_error)
+      __PYX_ERR(0, 173, __pyx_L1_error)
     } else {__pyx_pybuffernd_output.diminfo[0].strides = __pyx_pybuffernd_output.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_output.diminfo[0].shape = __pyx_pybuffernd_output.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_output.diminfo[1].strides = __pyx_pybuffernd_output.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_output.diminfo[1].shape = __pyx_pybuffernd_output.rcbuffer->pybuffer.shape[1];
     }
   }
   __pyx_v_output = ((PyArrayObject *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "mandelbrotCython.pyx":162
+  /* "mandelbrotCython.pyx":174
  *     cdef int width = real_grid.shape[1]
  *     cdef np.ndarray[np.int32_t, ndim=2] output = np.zeros((height, width), dtype=np.int32)
  *     cdef np.ndarray[np.float64_t, ndim=2] zAbs = np.zeros((height, width), dtype=np.float64)             # <<<<<<<<<<<<<<
@@ -19595,26 +19596,26 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
  *     cdef int i, j, iter
 */
   __pyx_t_5 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 174, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 174, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 174, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 174, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_3 = PyTuple_New(2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_3 = PyTuple_New(2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 174, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_GIVEREF(__pyx_t_6);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 0, __pyx_t_6) != (0)) __PYX_ERR(0, 162, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 0, __pyx_t_6) != (0)) __PYX_ERR(0, 174, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_7);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 1, __pyx_t_7) != (0)) __PYX_ERR(0, 162, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 1, __pyx_t_7) != (0)) __PYX_ERR(0, 174, __pyx_L1_error);
   __pyx_t_6 = 0;
   __pyx_t_7 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 174, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 174, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __pyx_t_8 = 1;
@@ -19631,41 +19632,41 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_5, __pyx_t_3};
-    __pyx_t_7 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 162, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 174, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_6, __pyx_t_7, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 162, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_6, __pyx_t_7, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 174, __pyx_L1_error)
     __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_4, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_7);
     __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 162, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 174, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 162, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 174, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_zAbs.rcbuffer->pybuffer, (PyObject*)((PyArrayObject *)__pyx_t_2), &__Pyx_TypeInfo_nn___pyx_t_5numpy_float64_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) {
       __pyx_v_zAbs = ((PyArrayObject *)Py_None); __Pyx_INCREF(Py_None); __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.buf = NULL;
-      __PYX_ERR(0, 162, __pyx_L1_error)
+      __PYX_ERR(0, 174, __pyx_L1_error)
     } else {__pyx_pybuffernd_zAbs.diminfo[0].strides = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_zAbs.diminfo[0].shape = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_zAbs.diminfo[1].strides = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_zAbs.diminfo[1].shape = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.shape[1];
     }
   }
   __pyx_v_zAbs = ((PyArrayObject *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "mandelbrotCython.pyx":166
+  /* "mandelbrotCython.pyx":178
  *     cdef int i, j, iter
  *     cdef double z_real, z_imag, z_real2, z_imag2
  *     cdef double horizon_val = horizon             # <<<<<<<<<<<<<<
  * 
  *     with nogil:
 */
-  __pyx_t_9 = __Pyx_PyFloat_AsDouble(__pyx_v_horizon); if (unlikely((__pyx_t_9 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 166, __pyx_L1_error)
+  __pyx_t_9 = __Pyx_PyFloat_AsDouble(__pyx_v_horizon); if (unlikely((__pyx_t_9 == (double)-1) && PyErr_Occurred())) __PYX_ERR(0, 178, __pyx_L1_error)
   __pyx_v_horizon_val = __pyx_t_9;
 
-  /* "mandelbrotCython.pyx":168
+  /* "mandelbrotCython.pyx":180
  *     cdef double horizon_val = horizon
  * 
  *     with nogil:             # <<<<<<<<<<<<<<
@@ -19678,7 +19679,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
       __Pyx_FastGIL_Remember();
       /*try:*/ {
 
-        /* "mandelbrotCython.pyx":169
+        /* "mandelbrotCython.pyx":181
  * 
  *     with nogil:
  *         for i in range(height):             # <<<<<<<<<<<<<<
@@ -19690,7 +19691,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
         for (__pyx_t_12 = 0; __pyx_t_12 < __pyx_t_11; __pyx_t_12+=1) {
           __pyx_v_i = __pyx_t_12;
 
-          /* "mandelbrotCython.pyx":170
+          /* "mandelbrotCython.pyx":182
  *     with nogil:
  *         for i in range(height):
  *             for j in range(width):             # <<<<<<<<<<<<<<
@@ -19702,7 +19703,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
           for (__pyx_t_15 = 0; __pyx_t_15 < __pyx_t_14; __pyx_t_15+=1) {
             __pyx_v_j = __pyx_t_15;
 
-            /* "mandelbrotCython.pyx":171
+            /* "mandelbrotCython.pyx":183
  *         for i in range(height):
  *             for j in range(width):
  *                 z_real = real_grid[i, j]             # <<<<<<<<<<<<<<
@@ -19713,7 +19714,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
             __pyx_t_17 = __pyx_v_j;
             __pyx_v_z_real = (*__Pyx_BufPtrStrided2d(__pyx_t_5numpy_float64_t *, __pyx_pybuffernd_real_grid.rcbuffer->pybuffer.buf, __pyx_t_16, __pyx_pybuffernd_real_grid.diminfo[0].strides, __pyx_t_17, __pyx_pybuffernd_real_grid.diminfo[1].strides));
 
-            /* "mandelbrotCython.pyx":172
+            /* "mandelbrotCython.pyx":184
  *             for j in range(width):
  *                 z_real = real_grid[i, j]
  *                 z_imag = imag_grid[i, j]             # <<<<<<<<<<<<<<
@@ -19724,7 +19725,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
             __pyx_t_16 = __pyx_v_j;
             __pyx_v_z_imag = (*__Pyx_BufPtrStrided2d(__pyx_t_5numpy_float64_t *, __pyx_pybuffernd_imag_grid.rcbuffer->pybuffer.buf, __pyx_t_17, __pyx_pybuffernd_imag_grid.diminfo[0].strides, __pyx_t_16, __pyx_pybuffernd_imag_grid.diminfo[1].strides));
 
-            /* "mandelbrotCython.pyx":173
+            /* "mandelbrotCython.pyx":185
  *                 z_real = real_grid[i, j]
  *                 z_imag = imag_grid[i, j]
  *                 iter = 0             # <<<<<<<<<<<<<<
@@ -19733,7 +19734,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
 */
             __pyx_v_iter = 0;
 
-            /* "mandelbrotCython.pyx":175
+            /* "mandelbrotCython.pyx":187
  *                 iter = 0
  * 
  *                 while iter < max_iter:             # <<<<<<<<<<<<<<
@@ -19744,7 +19745,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
               __pyx_t_18 = (__pyx_v_iter < __pyx_v_max_iter);
               if (!__pyx_t_18) break;
 
-              /* "mandelbrotCython.pyx":176
+              /* "mandelbrotCython.pyx":188
  * 
  *                 while iter < max_iter:
  *                     z_real2 = z_real * z_real             # <<<<<<<<<<<<<<
@@ -19753,7 +19754,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
 */
               __pyx_v_z_real2 = (__pyx_v_z_real * __pyx_v_z_real);
 
-              /* "mandelbrotCython.pyx":177
+              /* "mandelbrotCython.pyx":189
  *                 while iter < max_iter:
  *                     z_real2 = z_real * z_real
  *                     z_imag2 = z_imag * z_imag             # <<<<<<<<<<<<<<
@@ -19762,7 +19763,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
 */
               __pyx_v_z_imag2 = (__pyx_v_z_imag * __pyx_v_z_imag);
 
-              /* "mandelbrotCython.pyx":179
+              /* "mandelbrotCython.pyx":191
  *                     z_imag2 = z_imag * z_imag
  * 
  *                     if z_real2 + z_imag2 > horizon_val:             # <<<<<<<<<<<<<<
@@ -19772,7 +19773,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
               __pyx_t_18 = ((__pyx_v_z_real2 + __pyx_v_z_imag2) > __pyx_v_horizon_val);
               if (__pyx_t_18) {
 
-                /* "mandelbrotCython.pyx":180
+                /* "mandelbrotCython.pyx":192
  * 
  *                     if z_real2 + z_imag2 > horizon_val:
  *                         break             # <<<<<<<<<<<<<<
@@ -19781,7 +19782,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
 */
                 goto __pyx_L11_break;
 
-                /* "mandelbrotCython.pyx":179
+                /* "mandelbrotCython.pyx":191
  *                     z_imag2 = z_imag * z_imag
  * 
  *                     if z_real2 + z_imag2 > horizon_val:             # <<<<<<<<<<<<<<
@@ -19790,7 +19791,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
 */
               }
 
-              /* "mandelbrotCython.pyx":182
+              /* "mandelbrotCython.pyx":194
  *                         break
  * 
  *                     z_imag = 2.0 * z_real * z_imag + c_imag             # <<<<<<<<<<<<<<
@@ -19799,7 +19800,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
 */
               __pyx_v_z_imag = (((2.0 * __pyx_v_z_real) * __pyx_v_z_imag) + __pyx_v_c_imag);
 
-              /* "mandelbrotCython.pyx":183
+              /* "mandelbrotCython.pyx":195
  * 
  *                     z_imag = 2.0 * z_real * z_imag + c_imag
  *                     z_real = z_real2 - z_imag2 + c_real             # <<<<<<<<<<<<<<
@@ -19808,7 +19809,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
 */
               __pyx_v_z_real = ((__pyx_v_z_real2 - __pyx_v_z_imag2) + __pyx_v_c_real);
 
-              /* "mandelbrotCython.pyx":184
+              /* "mandelbrotCython.pyx":196
  *                     z_imag = 2.0 * z_real * z_imag + c_imag
  *                     z_real = z_real2 - z_imag2 + c_real
  *                     iter += 1             # <<<<<<<<<<<<<<
@@ -19819,7 +19820,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
             }
             __pyx_L11_break:;
 
-            /* "mandelbrotCython.pyx":186
+            /* "mandelbrotCython.pyx":198
  *                     iter += 1
  * 
  *                 output[i, j] = iter             # <<<<<<<<<<<<<<
@@ -19830,7 +19831,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
             __pyx_t_17 = __pyx_v_j;
             *__Pyx_BufPtrStrided2d(__pyx_t_5numpy_int32_t *, __pyx_pybuffernd_output.rcbuffer->pybuffer.buf, __pyx_t_16, __pyx_pybuffernd_output.diminfo[0].strides, __pyx_t_17, __pyx_pybuffernd_output.diminfo[1].strides) = __pyx_v_iter;
 
-            /* "mandelbrotCython.pyx":188
+            /* "mandelbrotCython.pyx":200
  *                 output[i, j] = iter
  *                 #
  *                 zAbs[i, j] = z_imag*z_imag + z_real*z_real             # <<<<<<<<<<<<<<
@@ -19844,7 +19845,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
         }
       }
 
-      /* "mandelbrotCython.pyx":168
+      /* "mandelbrotCython.pyx":180
  *     cdef double horizon_val = horizon
  * 
  *     with nogil:             # <<<<<<<<<<<<<<
@@ -19861,7 +19862,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
       }
   }
 
-  /* "mandelbrotCython.pyx":189
+  /* "mandelbrotCython.pyx":201
  *                 #
  *                 zAbs[i, j] = z_imag*z_imag + z_real*z_real
  *     zAbs = np.sqrt( zAbs)             # <<<<<<<<<<<<<<
@@ -19869,9 +19870,9 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
  * 
 */
   __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 189, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 201, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_sqrt); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 189, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_sqrt); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 201, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __pyx_t_8 = 1;
@@ -19891,10 +19892,10 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
     __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_6, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 189, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 201, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 189, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 201, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     __Pyx_SafeReleaseBuffer(&__pyx_pybuffernd_zAbs.rcbuffer->pybuffer);
@@ -19910,12 +19911,12 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
       __pyx_t_19 = __pyx_t_20 = __pyx_t_21 = 0;
     }
     __pyx_pybuffernd_zAbs.diminfo[0].strides = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_zAbs.diminfo[0].shape = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_zAbs.diminfo[1].strides = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_zAbs.diminfo[1].shape = __pyx_pybuffernd_zAbs.rcbuffer->pybuffer.shape[1];
-    if (unlikely((__pyx_t_10 < 0))) __PYX_ERR(0, 189, __pyx_L1_error)
+    if (unlikely((__pyx_t_10 < 0))) __PYX_ERR(0, 201, __pyx_L1_error)
   }
   __Pyx_DECREF_SET(__pyx_v_zAbs, ((PyArrayObject *)__pyx_t_2));
   __pyx_t_2 = 0;
 
-  /* "mandelbrotCython.pyx":190
+  /* "mandelbrotCython.pyx":202
  *                 zAbs[i, j] = z_imag*z_imag + z_real*z_real
  *     zAbs = np.sqrt( zAbs)
  *     return output, zAbs             # <<<<<<<<<<<<<<
@@ -19923,19 +19924,19 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
  * # mandelbrot_smooth.pyx
 */
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_2 = PyTuple_New(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 190, __pyx_L1_error)
+  __pyx_t_2 = PyTuple_New(2); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 202, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_INCREF((PyObject *)__pyx_v_output);
   __Pyx_GIVEREF((PyObject *)__pyx_v_output);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 0, ((PyObject *)__pyx_v_output)) != (0)) __PYX_ERR(0, 190, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 0, ((PyObject *)__pyx_v_output)) != (0)) __PYX_ERR(0, 202, __pyx_L1_error);
   __Pyx_INCREF((PyObject *)__pyx_v_zAbs);
   __Pyx_GIVEREF((PyObject *)__pyx_v_zAbs);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 1, ((PyObject *)__pyx_v_zAbs)) != (0)) __PYX_ERR(0, 190, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_2, 1, ((PyObject *)__pyx_v_zAbs)) != (0)) __PYX_ERR(0, 202, __pyx_L1_error);
   __pyx_r = __pyx_t_2;
   __pyx_t_2 = 0;
   goto __pyx_L0;
 
-  /* "mandelbrotCython.pyx":154
+  /* "mandelbrotCython.pyx":166
  * from libc.math cimport fabs
  * 
  * def compute_julia(np.ndarray[np.float64_t, ndim=2] real_grid,             # <<<<<<<<<<<<<<
@@ -19976,7 +19977,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_2compute_julia(CYTHON_UNUSED PyObje
   return __pyx_r;
 }
 
-/* "mandelbrotCython.pyx":198
+/* "mandelbrotCython.pyx":210
  * from libc.math cimport log, fabs
  * 
  * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
@@ -20024,39 +20025,39 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_C,&__pyx_mstate_global->__pyx_n_u_max_iter,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 198, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 210, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 198, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 210, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 198, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 210, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "mandelbrot_dz", 0) < (0)) __PYX_ERR(0, 198, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "mandelbrot_dz", 0) < (0)) __PYX_ERR(0, 210, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 2; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("mandelbrot_dz", 1, 2, 2, i); __PYX_ERR(0, 198, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("mandelbrot_dz", 1, 2, 2, i); __PYX_ERR(0, 210, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 2)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 198, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 210, __pyx_L3_error)
       values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 198, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 210, __pyx_L3_error)
     }
     __pyx_v_C = ((PyArrayObject *)values[0]);
-    __pyx_v_max_iter = __Pyx_PyLong_As_int(values[1]); if (unlikely((__pyx_v_max_iter == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 200, __pyx_L3_error)
+    __pyx_v_max_iter = __Pyx_PyLong_As_int(values[1]); if (unlikely((__pyx_v_max_iter == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 212, __pyx_L3_error)
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("mandelbrot_dz", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 198, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("mandelbrot_dz", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 210, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -20067,7 +20068,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_C), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "C", 0))) __PYX_ERR(0, 200, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_C), __pyx_mstate_global->__pyx_ptype_5numpy_ndarray, 1, "C", 0))) __PYX_ERR(0, 212, __pyx_L1_error)
   __pyx_r = __pyx_pf_16mandelbrotCython_4mandelbrot_dz(__pyx_self, __pyx_v_C, __pyx_v_max_iter);
 
   /* function exit code */
@@ -20165,31 +20166,31 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
   __pyx_pybuffernd_C.rcbuffer = &__pyx_pybuffer_C;
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
-    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_C.rcbuffer->pybuffer, (PyObject*)__pyx_v_C, &__Pyx_TypeInfo___pyx_t_double_complex, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 198, __pyx_L1_error)
+    if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_C.rcbuffer->pybuffer, (PyObject*)__pyx_v_C, &__Pyx_TypeInfo___pyx_t_double_complex, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) __PYX_ERR(0, 210, __pyx_L1_error)
   }
   __pyx_pybuffernd_C.diminfo[0].strides = __pyx_pybuffernd_C.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_C.diminfo[0].shape = __pyx_pybuffernd_C.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_C.diminfo[1].strides = __pyx_pybuffernd_C.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_C.diminfo[1].shape = __pyx_pybuffernd_C.rcbuffer->pybuffer.shape[1];
 
-  /* "mandelbrotCython.pyx":201
+  /* "mandelbrotCython.pyx":213
  * @cython.wraparound(False)
  * def mandelbrot_dz(np.ndarray[np.complex128_t, ndim=2] C, int max_iter):
  *     cdef int height = C.shape[0]             # <<<<<<<<<<<<<<
  *     cdef int width = C.shape[1]
  *     cdef np.ndarray[np.float64_t, ndim=2] image = np.zeros((height, width), dtype=np.float64)
 */
-  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_C)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 201, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_C)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 213, __pyx_L1_error)
   __pyx_v_height = (__pyx_t_1[0]);
 
-  /* "mandelbrotCython.pyx":202
+  /* "mandelbrotCython.pyx":214
  * def mandelbrot_dz(np.ndarray[np.complex128_t, ndim=2] C, int max_iter):
  *     cdef int height = C.shape[0]
  *     cdef int width = C.shape[1]             # <<<<<<<<<<<<<<
  *     cdef np.ndarray[np.float64_t, ndim=2] image = np.zeros((height, width), dtype=np.float64)
  *     cdef np.ndarray[np.complex128_t, ndim=2] Z = np.zeros((height, width), dtype=np.complex128)
 */
-  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_C)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 202, __pyx_L1_error)
+  __pyx_t_1 = __pyx_f_5numpy_7ndarray_5shape_shape(((PyArrayObject *)__pyx_v_C)); if (unlikely(__pyx_t_1 == ((void *)NULL) && PyErr_Occurred())) __PYX_ERR(0, 214, __pyx_L1_error)
   __pyx_v_width = (__pyx_t_1[1]);
 
-  /* "mandelbrotCython.pyx":203
+  /* "mandelbrotCython.pyx":215
  *     cdef int height = C.shape[0]
  *     cdef int width = C.shape[1]
  *     cdef np.ndarray[np.float64_t, ndim=2] image = np.zeros((height, width), dtype=np.float64)             # <<<<<<<<<<<<<<
@@ -20197,26 +20198,26 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
  *     cdef np.ndarray[np.complex128_t, ndim=2] dZ = np.ones((height, width), dtype=np.complex128)
 */
   __pyx_t_3 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 203, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 215, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 203, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyObject_GetAttrStr(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 215, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 203, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 215, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 203, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 215, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = PyTuple_New(2); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 203, __pyx_L1_error)
+  __pyx_t_7 = PyTuple_New(2); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 215, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_GIVEREF(__pyx_t_4);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 0, __pyx_t_4) != (0)) __PYX_ERR(0, 203, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 0, __pyx_t_4) != (0)) __PYX_ERR(0, 215, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_6);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 1, __pyx_t_6) != (0)) __PYX_ERR(0, 203, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_7, 1, __pyx_t_6) != (0)) __PYX_ERR(0, 215, __pyx_L1_error);
   __pyx_t_4 = 0;
   __pyx_t_6 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 203, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 215, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 203, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 215, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
   __pyx_t_8 = 1;
@@ -20233,31 +20234,31 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_3, __pyx_t_7};
-    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 203, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 215, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_4, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 203, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_4, __pyx_t_6, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 215, __pyx_L1_error)
     __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_5, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_6);
     __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 203, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 215, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 203, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 215, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_image.rcbuffer->pybuffer, (PyObject*)((PyArrayObject *)__pyx_t_2), &__Pyx_TypeInfo_nn___pyx_t_5numpy_float64_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) {
       __pyx_v_image = ((PyArrayObject *)Py_None); __Pyx_INCREF(Py_None); __pyx_pybuffernd_image.rcbuffer->pybuffer.buf = NULL;
-      __PYX_ERR(0, 203, __pyx_L1_error)
+      __PYX_ERR(0, 215, __pyx_L1_error)
     } else {__pyx_pybuffernd_image.diminfo[0].strides = __pyx_pybuffernd_image.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_image.diminfo[0].shape = __pyx_pybuffernd_image.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_image.diminfo[1].strides = __pyx_pybuffernd_image.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_image.diminfo[1].shape = __pyx_pybuffernd_image.rcbuffer->pybuffer.shape[1];
     }
   }
   __pyx_v_image = ((PyArrayObject *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "mandelbrotCython.pyx":204
+  /* "mandelbrotCython.pyx":216
  *     cdef int width = C.shape[1]
  *     cdef np.ndarray[np.float64_t, ndim=2] image = np.zeros((height, width), dtype=np.float64)
  *     cdef np.ndarray[np.complex128_t, ndim=2] Z = np.zeros((height, width), dtype=np.complex128)             # <<<<<<<<<<<<<<
@@ -20265,26 +20266,26 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
  *     cdef np.ndarray[np.uint8_t, ndim=2] escaped = np.zeros((height, width), dtype=np.uint8)
 */
   __pyx_t_5 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 216, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_6, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 216, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 216, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 216, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_3 = PyTuple_New(2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __pyx_t_3 = PyTuple_New(2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 216, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_GIVEREF(__pyx_t_6);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 0, __pyx_t_6) != (0)) __PYX_ERR(0, 204, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 0, __pyx_t_6) != (0)) __PYX_ERR(0, 216, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_7);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 1, __pyx_t_7) != (0)) __PYX_ERR(0, 204, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_3, 1, __pyx_t_7) != (0)) __PYX_ERR(0, 216, __pyx_L1_error);
   __pyx_t_6 = 0;
   __pyx_t_7 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 216, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_complex128); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 204, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_complex128); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 216, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
   __pyx_t_8 = 1;
@@ -20301,31 +20302,31 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_5, __pyx_t_3};
-    __pyx_t_7 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 204, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 216, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_6, __pyx_t_7, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 204, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_6, __pyx_t_7, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 216, __pyx_L1_error)
     __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_4, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_7);
     __Pyx_XDECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 204, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 216, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 204, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 216, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_Z.rcbuffer->pybuffer, (PyObject*)((PyArrayObject *)__pyx_t_2), &__Pyx_TypeInfo___pyx_t_double_complex, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) {
       __pyx_v_Z = ((PyArrayObject *)Py_None); __Pyx_INCREF(Py_None); __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf = NULL;
-      __PYX_ERR(0, 204, __pyx_L1_error)
+      __PYX_ERR(0, 216, __pyx_L1_error)
     } else {__pyx_pybuffernd_Z.diminfo[0].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_Z.diminfo[0].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_Z.diminfo[1].strides = __pyx_pybuffernd_Z.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_Z.diminfo[1].shape = __pyx_pybuffernd_Z.rcbuffer->pybuffer.shape[1];
     }
   }
   __pyx_v_Z = ((PyArrayObject *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "mandelbrotCython.pyx":205
+  /* "mandelbrotCython.pyx":217
  *     cdef np.ndarray[np.float64_t, ndim=2] image = np.zeros((height, width), dtype=np.float64)
  *     cdef np.ndarray[np.complex128_t, ndim=2] Z = np.zeros((height, width), dtype=np.complex128)
  *     cdef np.ndarray[np.complex128_t, ndim=2] dZ = np.ones((height, width), dtype=np.complex128)             # <<<<<<<<<<<<<<
@@ -20333,26 +20334,26 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
  * 
 */
   __pyx_t_4 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 205, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 217, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_ones); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 205, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_ones); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 217, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 205, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 217, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_3 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 205, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 217, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = PyTuple_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 205, __pyx_L1_error)
+  __pyx_t_5 = PyTuple_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 217, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_GIVEREF(__pyx_t_7);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 0, __pyx_t_7) != (0)) __PYX_ERR(0, 205, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 0, __pyx_t_7) != (0)) __PYX_ERR(0, 217, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_3);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 1, __pyx_t_3) != (0)) __PYX_ERR(0, 205, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 1, __pyx_t_3) != (0)) __PYX_ERR(0, 217, __pyx_L1_error);
   __pyx_t_7 = 0;
   __pyx_t_3 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 205, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 217, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_complex128); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 205, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_complex128); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 217, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_8 = 1;
@@ -20369,31 +20370,31 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, __pyx_t_5};
-    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 205, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 217, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_7, __pyx_t_3, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 205, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_7, __pyx_t_3, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 217, __pyx_L1_error)
     __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_6, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 205, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 217, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 205, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 217, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_dZ.rcbuffer->pybuffer, (PyObject*)((PyArrayObject *)__pyx_t_2), &__Pyx_TypeInfo___pyx_t_double_complex, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) {
       __pyx_v_dZ = ((PyArrayObject *)Py_None); __Pyx_INCREF(Py_None); __pyx_pybuffernd_dZ.rcbuffer->pybuffer.buf = NULL;
-      __PYX_ERR(0, 205, __pyx_L1_error)
+      __PYX_ERR(0, 217, __pyx_L1_error)
     } else {__pyx_pybuffernd_dZ.diminfo[0].strides = __pyx_pybuffernd_dZ.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_dZ.diminfo[0].shape = __pyx_pybuffernd_dZ.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_dZ.diminfo[1].strides = __pyx_pybuffernd_dZ.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_dZ.diminfo[1].shape = __pyx_pybuffernd_dZ.rcbuffer->pybuffer.shape[1];
     }
   }
   __pyx_v_dZ = ((PyArrayObject *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "mandelbrotCython.pyx":206
+  /* "mandelbrotCython.pyx":218
  *     cdef np.ndarray[np.complex128_t, ndim=2] Z = np.zeros((height, width), dtype=np.complex128)
  *     cdef np.ndarray[np.complex128_t, ndim=2] dZ = np.ones((height, width), dtype=np.complex128)
  *     cdef np.ndarray[np.uint8_t, ndim=2] escaped = np.zeros((height, width), dtype=np.uint8)             # <<<<<<<<<<<<<<
@@ -20401,26 +20402,26 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
  *     cdef int i, x, y
 */
   __pyx_t_6 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 218, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_zeros); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 218, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_7);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  __pyx_t_3 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_From_int(__pyx_v_height); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 218, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyLong_From_int(__pyx_v_width); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 218, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_4 = PyTuple_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_t_4 = PyTuple_New(2); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 218, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_GIVEREF(__pyx_t_3);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 0, __pyx_t_3) != (0)) __PYX_ERR(0, 206, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 0, __pyx_t_3) != (0)) __PYX_ERR(0, 218, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_t_5);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 1, __pyx_t_5) != (0)) __PYX_ERR(0, 206, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_4, 1, __pyx_t_5) != (0)) __PYX_ERR(0, 218, __pyx_L1_error);
   __pyx_t_3 = 0;
   __pyx_t_5 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 218, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
-  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_uint8); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_5, __pyx_mstate_global->__pyx_n_u_uint8); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 218, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __pyx_t_8 = 1;
@@ -20437,31 +20438,31 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
   #endif
   {
     PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_6, __pyx_t_4};
-    __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 206, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 218, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_3, __pyx_t_5, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 206, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_dtype, __pyx_t_3, __pyx_t_5, __pyx_callargs+2, 0) < (0)) __PYX_ERR(0, 218, __pyx_L1_error)
     __pyx_t_2 = __Pyx_Object_Vectorcall_CallFromBuilder((PyObject*)__pyx_t_7, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_5);
     __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 206, __pyx_L1_error)
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 218, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
   }
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 206, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 218, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_escaped.rcbuffer->pybuffer, (PyObject*)((PyArrayObject *)__pyx_t_2), &__Pyx_TypeInfo_nn___pyx_t_5numpy_uint8_t, PyBUF_FORMAT| PyBUF_STRIDES| PyBUF_WRITABLE, 2, 0, __pyx_stack) == -1)) {
       __pyx_v_escaped = ((PyArrayObject *)Py_None); __Pyx_INCREF(Py_None); __pyx_pybuffernd_escaped.rcbuffer->pybuffer.buf = NULL;
-      __PYX_ERR(0, 206, __pyx_L1_error)
+      __PYX_ERR(0, 218, __pyx_L1_error)
     } else {__pyx_pybuffernd_escaped.diminfo[0].strides = __pyx_pybuffernd_escaped.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_escaped.diminfo[0].shape = __pyx_pybuffernd_escaped.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_escaped.diminfo[1].strides = __pyx_pybuffernd_escaped.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_escaped.diminfo[1].shape = __pyx_pybuffernd_escaped.rcbuffer->pybuffer.shape[1];
     }
   }
   __pyx_v_escaped = ((PyArrayObject *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "mandelbrotCython.pyx":211
+  /* "mandelbrotCython.pyx":223
  *     cdef double absZ, absDZ, nu, dist
  * 
  *     for i in range(max_iter):             # <<<<<<<<<<<<<<
@@ -20473,7 +20474,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
   for (__pyx_t_11 = 0; __pyx_t_11 < __pyx_t_10; __pyx_t_11+=1) {
     __pyx_v_i = __pyx_t_11;
 
-    /* "mandelbrotCython.pyx":212
+    /* "mandelbrotCython.pyx":224
  * 
  *     for i in range(max_iter):
  *         for y in range(height):             # <<<<<<<<<<<<<<
@@ -20485,7 +20486,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
     for (__pyx_t_14 = 0; __pyx_t_14 < __pyx_t_13; __pyx_t_14+=1) {
       __pyx_v_y = __pyx_t_14;
 
-      /* "mandelbrotCython.pyx":213
+      /* "mandelbrotCython.pyx":225
  *     for i in range(max_iter):
  *         for y in range(height):
  *             for x in range(width):             # <<<<<<<<<<<<<<
@@ -20497,7 +20498,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
       for (__pyx_t_17 = 0; __pyx_t_17 < __pyx_t_16; __pyx_t_17+=1) {
         __pyx_v_x = __pyx_t_17;
 
-        /* "mandelbrotCython.pyx":214
+        /* "mandelbrotCython.pyx":226
  *         for y in range(height):
  *             for x in range(width):
  *                 if escaped[y, x] == 0:             # <<<<<<<<<<<<<<
@@ -20509,7 +20510,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
         __pyx_t_20 = ((*__Pyx_BufPtrStrided2d(__pyx_t_5numpy_uint8_t *, __pyx_pybuffernd_escaped.rcbuffer->pybuffer.buf, __pyx_t_18, __pyx_pybuffernd_escaped.diminfo[0].strides, __pyx_t_19, __pyx_pybuffernd_escaped.diminfo[1].strides)) == 0);
         if (__pyx_t_20) {
 
-          /* "mandelbrotCython.pyx":215
+          /* "mandelbrotCython.pyx":227
  *             for x in range(width):
  *                 if escaped[y, x] == 0:
  *                     Z[y, x] = Z[y, x] * Z[y, x] + C[y, x]             # <<<<<<<<<<<<<<
@@ -20526,7 +20527,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
           __pyx_t_26 = __pyx_v_x;
           *__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_25, __pyx_pybuffernd_Z.diminfo[0].strides, __pyx_t_26, __pyx_pybuffernd_Z.diminfo[1].strides) = __Pyx_c_sum_double(__Pyx_c_prod_double((*__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_19, __pyx_pybuffernd_Z.diminfo[0].strides, __pyx_t_18, __pyx_pybuffernd_Z.diminfo[1].strides)), (*__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_21, __pyx_pybuffernd_Z.diminfo[0].strides, __pyx_t_22, __pyx_pybuffernd_Z.diminfo[1].strides))), (*__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_C.rcbuffer->pybuffer.buf, __pyx_t_23, __pyx_pybuffernd_C.diminfo[0].strides, __pyx_t_24, __pyx_pybuffernd_C.diminfo[1].strides)));
 
-          /* "mandelbrotCython.pyx":216
+          /* "mandelbrotCython.pyx":228
  *                 if escaped[y, x] == 0:
  *                     Z[y, x] = Z[y, x] * Z[y, x] + C[y, x]
  *                     dZ[y, x] = 2.0 * Z[y, x] * dZ[y, x] + 1.0             # <<<<<<<<<<<<<<
@@ -20541,7 +20542,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
           __pyx_t_19 = __pyx_v_x;
           *__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_dZ.rcbuffer->pybuffer.buf, __pyx_t_18, __pyx_pybuffernd_dZ.diminfo[0].strides, __pyx_t_19, __pyx_pybuffernd_dZ.diminfo[1].strides) = __Pyx_c_sum_double(__Pyx_c_prod_double(__Pyx_c_prod_double(__pyx_t_double_complex_from_parts(2.0, 0), (*__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_24, __pyx_pybuffernd_Z.diminfo[0].strides, __pyx_t_23, __pyx_pybuffernd_Z.diminfo[1].strides))), (*__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_dZ.rcbuffer->pybuffer.buf, __pyx_t_22, __pyx_pybuffernd_dZ.diminfo[0].strides, __pyx_t_21, __pyx_pybuffernd_dZ.diminfo[1].strides))), __pyx_t_double_complex_from_parts(1.0, 0));
 
-          /* "mandelbrotCython.pyx":217
+          /* "mandelbrotCython.pyx":229
  *                     Z[y, x] = Z[y, x] * Z[y, x] + C[y, x]
  *                     dZ[y, x] = 2.0 * Z[y, x] * dZ[y, x] + 1.0
  *                     absZ = abs(Z[y, x])             # <<<<<<<<<<<<<<
@@ -20552,7 +20553,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
           __pyx_t_22 = __pyx_v_x;
           __pyx_v_absZ = __Pyx_c_abs_double((*__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_Z.rcbuffer->pybuffer.buf, __pyx_t_21, __pyx_pybuffernd_Z.diminfo[0].strides, __pyx_t_22, __pyx_pybuffernd_Z.diminfo[1].strides)));
 
-          /* "mandelbrotCython.pyx":218
+          /* "mandelbrotCython.pyx":230
  *                     dZ[y, x] = 2.0 * Z[y, x] * dZ[y, x] + 1.0
  *                     absZ = abs(Z[y, x])
  *                     if absZ > 4.0:             # <<<<<<<<<<<<<<
@@ -20562,7 +20563,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
           __pyx_t_20 = (__pyx_v_absZ > 4.0);
           if (__pyx_t_20) {
 
-            /* "mandelbrotCython.pyx":219
+            /* "mandelbrotCython.pyx":231
  *                     absZ = abs(Z[y, x])
  *                     if absZ > 4.0:
  *                         absDZ = abs(dZ[y, x])             # <<<<<<<<<<<<<<
@@ -20573,7 +20574,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
             __pyx_t_21 = __pyx_v_x;
             __pyx_v_absDZ = __Pyx_c_abs_double((*__Pyx_BufPtrStrided2d(__pyx_t_double_complex *, __pyx_pybuffernd_dZ.rcbuffer->pybuffer.buf, __pyx_t_22, __pyx_pybuffernd_dZ.diminfo[0].strides, __pyx_t_21, __pyx_pybuffernd_dZ.diminfo[1].strides)));
 
-            /* "mandelbrotCython.pyx":220
+            /* "mandelbrotCython.pyx":232
  *                     if absZ > 4.0:
  *                         absDZ = abs(dZ[y, x])
  *                         if absDZ != 0.0:             # <<<<<<<<<<<<<<
@@ -20583,7 +20584,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
             __pyx_t_20 = (__pyx_v_absDZ != 0.0);
             if (__pyx_t_20) {
 
-              /* "mandelbrotCython.pyx":221
+              /* "mandelbrotCython.pyx":233
  *                         absDZ = abs(dZ[y, x])
  *                         if absDZ != 0.0:
  *                             nu = i + 1 - log(log(absZ + 1e-8)) / log(2.0)             # <<<<<<<<<<<<<<
@@ -20592,7 +20593,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
 */
               __pyx_v_nu = ((__pyx_v_i + 1) - (log(log((__pyx_v_absZ + 1e-8))) / log(2.0)));
 
-              /* "mandelbrotCython.pyx":222
+              /* "mandelbrotCython.pyx":234
  *                         if absDZ != 0.0:
  *                             nu = i + 1 - log(log(absZ + 1e-8)) / log(2.0)
  *                             dist = absZ * log(absZ) / absDZ             # <<<<<<<<<<<<<<
@@ -20601,7 +20602,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
 */
               __pyx_v_dist = ((__pyx_v_absZ * log(__pyx_v_absZ)) / __pyx_v_absDZ);
 
-              /* "mandelbrotCython.pyx":223
+              /* "mandelbrotCython.pyx":235
  *                             nu = i + 1 - log(log(absZ + 1e-8)) / log(2.0)
  *                             dist = absZ * log(absZ) / absDZ
  *                             image[y, x] = log(1.0 + nu + log(1.0 + dist))             # <<<<<<<<<<<<<<
@@ -20612,7 +20613,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
               __pyx_t_22 = __pyx_v_x;
               *__Pyx_BufPtrStrided2d(__pyx_t_5numpy_float64_t *, __pyx_pybuffernd_image.rcbuffer->pybuffer.buf, __pyx_t_21, __pyx_pybuffernd_image.diminfo[0].strides, __pyx_t_22, __pyx_pybuffernd_image.diminfo[1].strides) = log(((1.0 + __pyx_v_nu) + log((1.0 + __pyx_v_dist))));
 
-              /* "mandelbrotCython.pyx":220
+              /* "mandelbrotCython.pyx":232
  *                     if absZ > 4.0:
  *                         absDZ = abs(dZ[y, x])
  *                         if absDZ != 0.0:             # <<<<<<<<<<<<<<
@@ -20621,7 +20622,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
 */
             }
 
-            /* "mandelbrotCython.pyx":224
+            /* "mandelbrotCython.pyx":236
  *                             dist = absZ * log(absZ) / absDZ
  *                             image[y, x] = log(1.0 + nu + log(1.0 + dist))
  *                         escaped[y, x] = 1             # <<<<<<<<<<<<<<
@@ -20632,7 +20633,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
             __pyx_t_21 = __pyx_v_x;
             *__Pyx_BufPtrStrided2d(__pyx_t_5numpy_uint8_t *, __pyx_pybuffernd_escaped.rcbuffer->pybuffer.buf, __pyx_t_22, __pyx_pybuffernd_escaped.diminfo[0].strides, __pyx_t_21, __pyx_pybuffernd_escaped.diminfo[1].strides) = 1;
 
-            /* "mandelbrotCython.pyx":218
+            /* "mandelbrotCython.pyx":230
  *                     dZ[y, x] = 2.0 * Z[y, x] * dZ[y, x] + 1.0
  *                     absZ = abs(Z[y, x])
  *                     if absZ > 4.0:             # <<<<<<<<<<<<<<
@@ -20641,7 +20642,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
 */
           }
 
-          /* "mandelbrotCython.pyx":214
+          /* "mandelbrotCython.pyx":226
  *         for y in range(height):
  *             for x in range(width):
  *                 if escaped[y, x] == 0:             # <<<<<<<<<<<<<<
@@ -20653,7 +20654,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
     }
   }
 
-  /* "mandelbrotCython.pyx":225
+  /* "mandelbrotCython.pyx":237
  *                             image[y, x] = log(1.0 + nu + log(1.0 + dist))
  *                         escaped[y, x] = 1
  *     return image             # <<<<<<<<<<<<<<
@@ -20665,7 +20666,7 @@ static PyObject *__pyx_pf_16mandelbrotCython_4mandelbrot_dz(CYTHON_UNUSED PyObje
   __pyx_r = ((PyObject *)__pyx_v_image);
   goto __pyx_L0;
 
-  /* "mandelbrotCython.pyx":198
+  /* "mandelbrotCython.pyx":210
  * from libc.math cimport log, fabs
  * 
  * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
@@ -22716,9 +22717,9 @@ __Pyx_RefNannySetupContext("PyInit_mandelbrotCython", 0);
   /* "mandelbrotCython.pyx":56
  * 
  * 
- * def compute_mandelbrot(int width, int height,             # <<<<<<<<<<<<<<
- *                        double xmin, double xmax,
- *                        double ymin, double ymax,
+ * def compute_mandelbrot( int width, int height, double xmin, double xmax,             # <<<<<<<<<<<<<<
+ *                         double ymin, double ymax, int max_iter, double horizon):
+ *     """
 */
   __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_16mandelbrotCython_1compute_mandelbrot, 0, __pyx_mstate_global->__pyx_n_u_compute_mandelbrot, NULL, __pyx_mstate_global->__pyx_n_u_mandelbrotCython, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 56, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
@@ -22728,47 +22729,47 @@ __Pyx_RefNannySetupContext("PyInit_mandelbrotCython", 0);
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_compute_mandelbrot, __pyx_t_4) < (0)) __PYX_ERR(0, 56, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "mandelbrotCython.pyx":154
+  /* "mandelbrotCython.pyx":166
  * from libc.math cimport fabs
  * 
  * def compute_julia(np.ndarray[np.float64_t, ndim=2] real_grid,             # <<<<<<<<<<<<<<
  *                   np.ndarray[np.float64_t, ndim=2] imag_grid,
  *                   double c_real, double c_imag,
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_16mandelbrotCython_3compute_julia, 0, __pyx_mstate_global->__pyx_n_u_compute_julia, NULL, __pyx_mstate_global->__pyx_n_u_mandelbrotCython, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 154, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_16mandelbrotCython_3compute_julia, 0, __pyx_mstate_global->__pyx_n_u_compute_julia, NULL, __pyx_mstate_global->__pyx_n_u_mandelbrotCython, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 166, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_compute_julia, __pyx_t_4) < (0)) __PYX_ERR(0, 154, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_compute_julia, __pyx_t_4) < (0)) __PYX_ERR(0, 166, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "mandelbrotCython.pyx":193
+  /* "mandelbrotCython.pyx":205
  * 
  * # mandelbrot_smooth.pyx
  * import numpy as np             # <<<<<<<<<<<<<<
  * cimport numpy as np
  * cimport cython
 */
-  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_numpy, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 193, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_numpy, 0, 0, NULL, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 205, __pyx_L1_error)
   __pyx_t_4 = __pyx_t_1;
   __Pyx_GOTREF(__pyx_t_4);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_np, __pyx_t_4) < (0)) __PYX_ERR(0, 193, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_np, __pyx_t_4) < (0)) __PYX_ERR(0, 205, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "mandelbrotCython.pyx":198
+  /* "mandelbrotCython.pyx":210
  * from libc.math cimport log, fabs
  * 
  * @cython.boundscheck(False)             # <<<<<<<<<<<<<<
  * @cython.wraparound(False)
  * def mandelbrot_dz(np.ndarray[np.complex128_t, ndim=2] C, int max_iter):
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_16mandelbrotCython_5mandelbrot_dz, 0, __pyx_mstate_global->__pyx_n_u_mandelbrot_dz, NULL, __pyx_mstate_global->__pyx_n_u_mandelbrotCython, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 198, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_16mandelbrotCython_5mandelbrot_dz, 0, __pyx_mstate_global->__pyx_n_u_mandelbrot_dz, NULL, __pyx_mstate_global->__pyx_n_u_mandelbrotCython, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 210, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_mandelbrot_dz, __pyx_t_4) < (0)) __PYX_ERR(0, 198, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_mandelbrot_dz, __pyx_t_4) < (0)) __PYX_ERR(0, 210, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
   /* "mandelbrotCython.pyx":1
@@ -22915,16 +22916,16 @@ static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
     const struct { const unsigned int length: 9; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{26},{34},{29},{33},{45},{22},{15},{179},{37},{30},{32},{1},{1},{1},{1},{1},{8},{5},{6},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{20},{50},{38},{33},{8},{20},{32},{22},{30},{37},{5},{1},{8},{20},{8},{15},{1},{3},{5},{4},{15},{7},{18},{4},{1},{6},{6},{9},{17},{18},{10},{13},{18},{5},{2},{8},{4},{5},{15},{2},{2},{6},{9},{5},{7},{5},{7},{6},{7},{8},{12},{6},{7},{8},{11},{1},{2},{9},{5},{10},{5},{5},{13},{5},{8},{4},{1},{8},{16},{13},{8},{7},{4},{10},{4},{8},{4},{7},{2},{2},{5},{3},{4},{6},{4},{3},{14},{11},{10},{19},{14},{12},{9},{10},{17},{13},{8},{12},{10},{12},{19},{5},{4},{4},{5},{4},{4},{6},{8},{5},{6},{6},{6},{5},{1},{4},{4},{1},{4},{4},{4},{6},{7},{6},{7},{5},{152},{377},{257},{1}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1804 bytes) */
-const char* const cstring = "BZh91AY&SY\024\234\237\024\000\000\364\377\377\377\374\177\357\372\347\177\327\277\343\377p\277\377\377\360@@@@@@@@@@@@@\000@\000`\006\213m\335\325\3272\256L\222\n\t\335\006\320\321\021\246\202\236\251\352o \310\032\223\362\0224i\215M6P\321\240z\200\001\3511\r\017Hz\236\247\204i\244\022\204\004\000L\243T\374\243\3256M=B\r20#\3224\000\003 \0322\032\032\000\332\032\202T\321\210\246\232\221\247\222z\232\036\246\322~Jd\321\240\320\r\r\000\000\006@\000\000\000h\022\232 \200\232\236\221\246A\252z\215\036\247\250\311\350\203\324\000h\000\000\000\000\000\032=@q\241\240\r\000\r\000\000\000\006\200\000\000\000d\000\0001\000\343C@\032\000\032\000\000\000\r\000\000\000\000\310\000\000b\003\215\030l\375@\261\344\312\017.2Bs2\\\343A\221\231\000\361\016^bq]\0136\203\215\302\300)\334\314/\232\030\0134T\322\227\331[\014\214\311`y5A \367\311&\242\252Gee\342\365\326j\342\345t/\014\316(4\212\026Q\343\027\204\241K\"E\274\377\023\354z\204\343N#\374\336\310\323\027\222\255\324r:\254L-\325\204<\2433\036D\205n6\200\340G\"\026\336u:\031\317\177\206mb\330\213\354qy\376\333\347\374W\207\2759J\322\026\216i\335`\373\231[\375\213\226\262\007\212\350\270\222\2130D\026nGM&\277\253+{\335bx\251,a<@HUz\316Z%:Wu\362\223\016}\260\347X\231\306\357{\2439\305AGu\005\304\016a\307\255}\201\220#\242'#\002B\243\210\350\321ZY\014\nl$\372\216\210\250v\247\215b\236\030\323\024\007g\331\356~+O\005\205d.W\n\360\340q\341\255\335\325\220\3158k\205\346\321\325\236\302\225\206P{\266\205\226\007\213\203P+\350\320\324\347\247Q}\370\024\245\021\314hc\006\033\032VF\253\3750\260\253G\253\306\316\334a\245\230\252:Y\346fcT\355\335\315\332r\271\333]\3719\347\030jMX&\002\243h\\1|\214\347\027\2418\375\332\003e\345\250;\204\005\007\033\376\212\300O\2148\037\304)l\033\200>\372\322\323\013\212O\324\224\210\260\327\337\3034I\306\\\260v\026\316\277\215\332\272\224\037\246 '\214\374\250\220\225\271h\362%[P\362\311\262\201\311;\306\216\210\357\263OE\330{T\t5\250\301\027&+c\272f\252\275\225\231\226\311\355\320\320EZ\026\207\306\356,O""\035\307\357\220d\273E\204\023\215)*\355\177O\205\301\354\364o(@\250\034\0357\3011X\331\236K\234\263\317 \2371i=}x\332-H\313Q,\310\326?\346\\\234\240\223u\006\3459D\231s#\r\356\311\306^k\314$\004\031\003\035\027\033\313Me|\032\365rt\275\327\332\230[,\001\260}\027\021\204\026\n\376\335#G\227\345\354\327\3057\216\340\261m\203\006c\023'\0354\02485\350\233\t\217\322\251\307P\320`D\251\261Uc\354\306\202+\334\010\251\020\245k%#\001dF\t\0049l\262Q\244\350\0139_\236\376\355\273\307$\231\261\313\216\335Q3\345\014\016\257~v\033\212\"#\231\216\266\213k\217D\265J\013\000\225\257\2417:\022\005Kb+si\231\252\351\330\362{\002\370\262\236\023\221;\351\246&\305[A\332\023;*\345\216\236\366cRH\350\352\272\022\226\247\202\302;\236eF\213\2140sO*o\232n\252\253\265\201%\244\317S\032\317\022\357%\341\303\241\342\231!pUE\261;\\\373\335m\234\033\330\247,\271H\363\355z\320z0\"\364Z\n\202\320M\256\216\005\376\013\354Yl\343\2078\2727\366\310Cn.\213\016\224\220\2255g{[\272p\323JIb\354o\302\n\322 H+\"x\345\275\315\177P\214Z\304%m\243\025\nQ\365\017r\345\271c\350\2763i\350!(\"\246k\276\222YZ\2067*lpD4H:\013\224\364\216H>6R\224O\245\277\331\200Y\004j\022\266\315*i\260\370\n\205\334\325\222\341>\357\202\233/\004\305-\032\264\244\365\333{6\0266NZ\322n\275\217#\n\272Bx\341\210\220\311\335\"\247M\013\214\324\243\025c\r\315kQ\334(+\321t\335\235 \243\031OJHHE**\005\243V\302rid\251\305=\230\025\260\335\240^\206\214\261.\312\033i\261m\240E\311\254#\252\367\273lD?:\237\242NaP\317*q\nE\365iA@s\026g'\301\213$$\016\311.\266|\205\273\355\205NM\232\367*\214\251\324\212kf\026\014\373\335\312c\005\256q\243+,\222X\251\251\r\224\363\245\277\315N\026:}IC\341D\3100\004\333\354A\221\210k7s\030\203@\247KxS\n\356X\223BG\036\017\304\0228\230\201\306\377\242\260\315\247>s{V\223\271\326\347\010\213\235\361\332\250\363\244\232\026N\251$\221\242f\203\272\211L\325\276\332\365\303D\257\033g\033aE$\\6\343\344\326\254\022\266\317\r\220\350\344U\267<\366\206\262Dn\254\323m\020K\210\314\224\213\223\351\242q\240\\\210\256wE\324\266""\332u\246\304\313\251\025\254\320\220\327\221t\026\261WJqW\231\305\030\301\r\364N\rx^\213i:\257[\251\020\262%\217\036\3619\213L\2414X\356\254\353\031\271Y\345\275Y \241]~\223\211Ja\316\320l\247\035\252\035F\333q\326\251\243)jJ\343$\351\371i\004\0039[\016G\"N\230\220\234SU\005\246\310\r%\204\031\222\314\347\230v\362\324P\3064\202\325.\346\232\030\224A0Gr`:\215!2\022\274\214\231\344\324C\22503\006\341:\240T\205F\337\333\214<\204N2\301y\256,\000p\013\355\216\002\270.\213Y?|9p\215\016\357\030Ib.\037\212\010\302\004\300\375($\031\335\357M\376\032c<`@5\313 A\213\220\375w\2744*\346\315\022I\034q\305\343k\226\342\272\030\025\0037\373g\327\222\276\271\213\321\227\026\246O\306\375\333\002\336m\375\323\033\034\310\322\014\214\354Z\332+\202[6\020,\237t\035\266\\M\213\"\301\035b\224[@\255\316\016\257\362\246\316\325\274\351\257^\236\212v\350\024gF*\002\035a\233pO\204W$A\340t\240\232h!&\3458@\\\020Io\3342\321\263\3168Ws?\314\313\020\344`a\267\223\310\362\372U\321\350\005<d\334\014\\\026\230\205\006)\232\005\232Hg9\024\314\376Q\312tZ\340\222T\267\035B\305\205G\035\342\210\362CJ\212\253b_\370\273\222)\302\204\200\244\344\370\240";
-    PyObject *data = __Pyx_DecompressString(cstring, 1804, 2);
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1808 bytes) */
+const char* const cstring = "BZh91AY&SYK\361\264\237\000\000\364\377\377\377\374\177\357\372\347\177\327\277\343\377p\277\377\377\360@@@@@@@@@@@@@\000@\000`\006\213k\255]s*t\311f\032\t\332\r\320\321\021\246\232F\251\352oF\214\200\223\301!\246\236\215M\036S\021\240z\200\001\265\036\220\320\364\207\251\352x&\232A(\223M4&\000\246S\310\324z\rL\200\310\320\r\r\000\000\000\000\000\001\241\240\320\230\211Oi\024\360\246j0G\344\246\321\032z\215\006\200\3204\000hd\000\000\320\000\001)\242\010\t\251\351\014Q\232\247\251\206\247\251\211\246\203\322\003F\200\000\000\000\000\001\223\324\007\032\032\000\320\000\320\000\000\000h\000\000\000\006@\000\003\020\01644\001\240\001\240\000\000\000\320\000\000\000\014\200\000\006 1\303\220\312\036\220Y2\346\007\233!!9\333.q\250\310\314\200|\206\216bb\272\026n\006;\013BL\027\302\306\275\n\305z*X\224\315y\203\021\214I\203\373\212\024\205\255\211\036\242\252;s0\272.\322\3154q9\013\241\231\302\200\320\022\026I\321\034\240R\261\0025\317>\330\372\217PND\343?\315\354\2565y*\340G+\312\306\322\336XD\205\031\230\361\244*\303\250\014\010\345B\335\322\247\202AWnIQ\324G\317\375p5\326_)\334\352\3121\264\032\320\202J\335Am\241\247\335\340s\014;\267E\304\224Y\202 \263r9\2515\335\262\267\275\326'\212\222\306\023\304\004\205W\254\345j\021\224\351{\347\233\243\204\272\026\036!\245\247\301\214Q@P\356\240.x\01630\355^`\030\300\216h\224\214)\n\216#\2335il4'\264\223\352<\"\207\2650l\224\300\326\260\204Z\365\373_\212\314\201 &\n\211\224\3632\\9mwv`\031\242_\320.\266\236\314mJ`_\003\335\224+\254\017\027\r\200\270\221\251\311R%M}\370\024\245\021\32645\207\025y6\006\303\3750\260\253'\261\310\336\354a\305\230\242(\272\342\342\271_=\373\240\301m\020e\203\331\003M\260\302\230jJ\205FX\265V\330\213\236\346\240\365}\334\003nB\324\036\304\002\203\035\376\212@L\2140?\214N\264l\001\367\326\227\032\\U?U'\023a\257\302\206h\223\214\270\340\354-\236\017\221\334\272\224\037\232 '\214\373Q!+r\321\345J\266\241\345\223e\003\222w\215\034\261\340f\236\213\260\366\250\022kQ\202.LV\307t\315U+\025\214b\314\374\2662""\024U\215ck\250\332\254\376P|\355\013W(\260\302\233i!.\317\331\260\320\034\355ZH\320%\010\003]\260\245j\351\256\265n\212\353\255\007\351,\2073\025s\213*1e%\231\032\307\375\013\223\224\022n\210\334g\030\223.Da\275\3338K\315y\204\200\202\320a\253\001\221d\274^\321\305\207;\003`\246t\252x\252\006T\330\350\035\014+\n\267\275 \307h\177\275\272\370\346\361\320,[`\301\230\304\311\307M\005\016v\275\023a1\372\3258\352\032\014\007.\237\025\335\032o\223e*Z\017!\302\314%\022\035\211@\354\231\035\251\312$4\034\300X\302\364q\323f\375\304\017x\230\023-L\361@\262]^\364k\031\26237\031\316\266\tZ\343\321-\371A`\022\265\364&\353\241 T\266\"\2676\231\233\367N\307\223\330\027\305\224\361\\\211\337M16*\332\016\340\231\331W,t\365&5$\216^\253\241)o\274\023\016\314\334JYAUP1\366\311K\322\372\252\301\210\010\226B\354,1\037\265\310\224\206\305\215\024\265\n\002X\347q\263\251L\023\315\243\222\264\320(Q\332\223\265c7\360\216j,d\2418&\327G\002\377\021\366,\266p\303\234\034\272\266\310Cn.[\016d\220\2257\363\275\255\3359\364\322\222X\273\032\241\005i\020$\025\221<r\336\344\277\242F-b\022\266\321\212\204\210\331F\300\266\346L\330\351s\330\373\010b\205\025.\\\364\211b\235\n\350T\307\0008,\210\014g~X\004\t\225\352\310*%\251^\263\001S\022PSM\311R\222@\254\014\205\274G\023\270\332\033\247\301H\006A\350\005\027v\312\242\222)\310\255\240\240\224\261\311\024N(f\r!\273\210\220\311\335\"\2475\013\214\324\243\025c\r\311kQ\334(+\321t\335\235 \243\031OJHHE**\005\243V\302rid\251\301=\230\025\260\335\240^\206\214\261.\312\033i\261m\240E\311\254#\252\367\273lD?]O\322'0\250g\2258\005\"\372\264\240\2409\2133\223\347b\311\t\003\262K\255\237\021n\246\302\247\026\315t\312\350\244\302\212bc\005\205\215\246\r\323\n\226\363\335\035\263M\022L\251\205\014ri\305\237\273M\206\032\375\231C\341D\3100\004\332\230\203#\020\326n\3461\006\201N\226\363\323\n\3568\223BG\016\017\300\0228\030\201\306\377\242\260\315\247>\271\275\277\244\351ks\236\"\347|v\252<\351&\205\223\252I$h\231\240\351\304\246o\352mz\341\242W\215\263\205\260\242""\222.\033q\362kV\t[ge\220\350\342U\267<\366\206\262Dn\254\323m\020K\200\314\224\213\223\351\242q\240\\H\256wE\324\266\332u\246\304\313\251\025\254\320\220\327\221t\026\261.\263\334\255.r0\251\014\364M\034UR\2138\371iZ$\020\231\304\315\032\3214\226H\241z+\257\253\357\014f\352\353r^\"\010\326\np\033JI\016\235\2069+\312\241\304fZ\0164\254UR\327\252\306\311\343\362N\010\006u]\014\216\242Nx\250LS\224\005\227H\t+\0103%\231\314A\355\354\221 \351\223\200\351H\277\275:\234R\020\265?@\324z\223\201b\260\307r\273\227\r\275X\031\203a<\240S\205\007_\335\214HB%\031a\274\347\323\010\030\005\367F\002\270.\2139\177|y\261\rOp\230Ic,\037\004\021\204\n\300\375\010$\031\335\337\255\376\032\303L`@6\213(A\213\222\376\274>\010h\347\317\022I\034\221\305\342sE\305t4(\006\370\273g\263R\236\321\213\321\227\036\276_\305\373\265\305\274\367\370\014Z\346D\220\330\322\325\235\302\270*\330\256\201`\367\201\333m\211\257`W#\244UE\264\n\\\340\350\377(m\356[\322\232t\347\352\237n\022\214\346\305\010\227\327\032;\202d\261L\221\007}\342\202\265h%\223\265NX\013\202\n\234>\211m\230\367\206\302\346]\355-\2543j*\313\235\233\376\340\336\217|\022m\217\200\030P\023\225\204c>#HW\250cA\302\036w\362N%\256\324\003\202\235\230r\002\243\0057\016\350f\3601\255\034\267\230E\377\027rE8P\220K\361\264\237";
+    PyObject *data = __Pyx_DecompressString(cstring, 1808, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
     #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (1660 bytes) */
-const char* const cstring = "x\332}U=s\3338\032\216s\366]6\233\"\376H\354L\262Y\330\231\214vg6\232\225\222\315znr\271Q\034g\327\305\355F\376\310\344\322` \002\222\220\220\000\005\2002\345\352J\227,Y\262d\311R\245\313-S\262\364O\330\237p/@\332\262\223\334\025\002_\202\357\347\363<\200\376\216:\276\217(\017\230\320\\\n\215B\305<F\271\030\3146\321C\212\202H\033\324c\210\013\312bF\021\021\024\ti\220\3669\270\277\210\372}\246\320\230\263CD%\323\356\023\213C\251\031\322Fq\312\364\026\021H\n\177\202<\305\210a\210\240^\025d\206\304 \256\221'\205\341\203HF\032\212\240\200\005RM\232\020eS\021\255\371@ #\021\004\323G.O\345aK\326Nu\342C\305\r\351\371\254v\250\232\352+\031\374\277X7\026:\344f\210\314$d\250Q\357\033E\204vc\314B*7\210\340\000\225\271\200\335\313\213\200\361\n\204\312i;\010\315\004\351!\201\324&\n\241\271\276T\310\233\230\241\024M\242\024\231\354\270\006dd\220\354\243\236\214\004\325\350;\022C\226\207\364\373\235\317kU\340Ga(\225atG\214\211\317\201%I\331\017\026xp\006\222\032^\003A\235\006\024\263\2034~@\003\210:s\256\332\001\254]\231g\377r\003\276\261\003B\013\277I\200\322Q\263\345\272\264\363P\346\363\036S\0002@hi\205\"\216?\201^o\277~\364d\363\211\223\205b\357\241\274\206\356z\236\017\314\201\034\354L\021\367\r\024\263\360\352&\332\351\243\211\214\220`\320&\320\032\202\337\305\0003d\002if\254\201\032\216\013b`n\014\341\240\315F\215+\0373\033\375\212\370\2325\177\277\004\036\264\\\013\214x\036\323gh\356\031\026\242\200L\034~\240\347#\246\344\014\350\003\341\224\003)A\215c\246@\030\206\005\366]\366\354P\315\347\215\357\377I(\305\302\302c\207E\200\320\217\261'}\337\266\003\3044I\317{vA\313\326\251j\366\371\247\333g\022zN\271\266u\231\253>\360\320w\226\246\201S\217\235\300\036F\026\033&\214;\032\263s\311u\025Bm\227\232\0371\364\354\037\350\307\317\264\025@1\346\367\2244\025\227\315p\022\013\tt\366I\344\033\204\261b4\362\030\306\210Fnx!\305#\240w\314\211\017_=.\270\301XDA8izR\261f\000a\334\245F}\302\375\212B\036X-^\360\212\002\002\347\344S\207\032\311\347\317\252{\201^\002\350\363=\253\337s\234.""}?\337\215\316I#\276/=w\271\270\336(1\244\371\205\257\225\360m\216\372njv\366\266vv\266\266}\237\207\232k\214_Ob\370\275\004\201\343\337\000\371]\326\337c\243\210\t\217\331\363\321\234\035\225w\3006\351\351\227\360\324\357\316\n\340JxD\2736\210\236\010\217K\213\t\034o.\230\356\021\315<\017\363\200\014<\300\236\370\200\261\325=\306g\306\200\031K\251}\205\000\314A\367\212x\254G\274\017\236\014\340\376\210[\355MkEP\355}\344sr\3662\343\332\203s`\350;\214\251\035\003Vm\250=|n\3010eE\004\215\351\004\006\203\213\203\001w\356t3\245\200?\355\001J\264\357\223\201\356\373\222\230\247O@W@i}\231`\334\217\204g[\206f\265\261c\343!\343\203!(L\361#)\352G\273~b{\351pj\207\306\003U\031\020R\211\002\236\366\376\343\302<n\333\326\316\261\252\204]\253\033\236\352=\206\021\001\017\374\251\250g\357\230\036\005$\306\326\033.m{c\333k\021\"$\215|x\n\022\314V\350\003Vv\010K(\"\247^\300E\002K\320\000 \032\002\344\241\0141\2063\203\275!\363>\350(\250\336\352\241\255\351 uV$B\356}\2002\333\342\314o\354\376\216,R\243\210\370U]\307\272\205av\370\316\255\352\350^\330`\2615\007@ S\030\303\255X7\017V}\206\235]\367s\301>\313\344\004o\021\324#e?\331\205\205\332H\370\251\310\252\3030\rk\004\004l\302\0040s\024\302\351a\300Y\304\364!\247f\030\307\000j\034p1\201\373$\236\200q\324\351\351#\247\342jm\037\271\261\252\265m/V\375\237\271?\257_Y\270\237\356\246\343l7\213\363\270\030Ow\247\243r\376n\332N\337d\355\354m\376\266x3mO\273\247\363\267\023Vov\313\313/w\323Mk@\252\353_\2277V\223Q:W\336\270\231,$\273\211N7\322Ny\343vB\300ld\2673\223\267\312\325\365l\261\\\275\237\222\323\371\257\217\333\307o\223n2L{\331B\326\315z\371\265b\256X\204\276\376zea\025\242\306i7%\345\374-\360\351\247\235\024\252\265\213\215\342\325tc\372\353\311\257\177\274\372\270\273\377q\377\240\234o\025K\305\323\351\322t\363d\363\217\247\037\273{\037\367\366+\317\355/m~\022n1\370\352x\341\370 YOZ\345\265\033\307\333\311-(=\252\2068H\327\323Vys9\371\031\214\307\251\227-g\235r\3056\344\245\267R\222\216\262\277d\217\241\361\271|1\177\220\357""\025W\213\365\242Ul\025\243r\245\032\373aj,<\031\31148\354\346\252X,\036\024{\323\253\323\365r\345.\244\2649\346\252\264\253I\224\276\200\201\327\020dme/\\\320z\271v7}\352\034\356\255gK\220l7S\371r\336\201js\305\255\2427\375\333T\235,\237tN\272\345\275\007\331O\371U\250\323\315\373\305\213\202\330\210\305\354Av\340\266(\014\277U\250\351\362\2643\335?Y:i\225k\337\272\001~\312\347J \243U\tb5\341 \010\350\330\002\377\357\264\237u,\315_\304\370\013\233\177^\273\262\360-\220\373\325\365\377\205\345\235\364N\266\016\240\221K&\010\347\364f%\254n\271r?\035\300\230\243s\343\024\260\211S\225\255\345K \241\265;\247+\337\244\373\000\306\317\371F\376K\321. \344\233\364\255S1\000\\\256\334K;6[E\000$^I:\311^\272\000\232me\277\344\355\374\r\220\324)\235\000\017\222\215\304\231\233I\353\367\377\002\223^}\264";
+const char* const cstring = "x\332}U=s\3336\030\266S\273MS\017\361Gb\347\222&\260s9\265w\215\256R\276|\2754=\305qZ\017M#\177\344\322,<\210\200$$$@\001\240Ly\352\350\221#G\216\0349j\364\2301#G\377\204\374\204\276\000i\313N\322\016\002_\202\357\347\363<\200~A-\317C\204\371\224+&\270B\201\244.%\214\367&\233\350\016A~\2504\352P\3048\241\021%\010s\202\270\320Hy\014\334\237\206\335.\225h\310\350>\"\202*\373\211F\201P\024)-\031\241j\003s$\2707B\256\244XS\204Q\247\014\322}\254\021S\310\025\\\263^(B\005E\220O}!Gu\2102\251\260R\254\307\221\026\010\202\311]\233\247\3640%+\247*\361\276d\032w<Z9\224Mu\245\360\377/\326\216\205\366\231\356#=\n(\252U\373Zb\256\354\030\223\220\322\r\"\030@\245\317`\367\354,`\254\004\241t\332\364\003=B\252\217!\265\016\003h\256+$rG\272/x\035K\211G[\266\001\021j$\272\250#BN\024\372\001G\220\345\016\371q\353\363Z%\370a\020\010\251)\331\342C\3541`I\020\372\223\001\036\234\201\244\232[CP\247\006\305\314 \265\237P\017\242N\234\313v\000k[\346\361\237v\300Wf@h\341\205\000(-5\033\266K3\017\241\036\353P\t \003\204\206V(b\371\343\350\345\346\313\273\367\327\357[YH\372\026\312+\350\256\343z\300\034\310\301\314\0242OC1\003\257\252\243\255.\032\211\020q\nm\002\255\001\370\235\r\320}\312\221\242\332\030\250f\271\300\032\346v \034\264Y\253peCj\242\237cO\321\372_\347\300\203\226+\201a\327\245\352\004\315\035M\003\344\343\221\305\017\364|@\245\230\000\275\307\255r %\250qH%\010CS\337\274\213\216\031\252\376\244\366\343o\230\020\207\033x\314\260\010\020\3729r\205\347\231v\200\230:\356\270\217\317h\3318\225\315>\371t\373DBO\010S\246.\265\325{.\372\301\320\324\263\3521\023\230\303H#M\271\266Gcr.\231*C\210\351R\261\003\212\036\377\212~\376L[>\024\243^G\n]rY\017F\021\027@g\027\207\236F\216#)\t]\3528\210\204vx.\370]\240w\310\260\007_]\306\231v\034\036\372\301\250\356\nI\353>\2041\233\032u1\363J\n\231o\264x\306+\3641\234\223O\035*$\237<.\357\005r\016\240\317\367\214~Oq:\367\375t7<%\r{\236p\355\345b{#X\343\372\027\276\226\30279\252\273\251\336\332\331\330\332\332\330\364<\026(\246\034\347\345(\202\3373""\020\270\363\002\220\337\246\335\035:\010)w\2519\037\365\311Qy\003l\343\216z\006O\365\346\244\200S\n\017+\333\006V#\3562a0\201\343\3158U\035\254\250\353:\314\307=\027\260\307\036`lt\3578'F\217jC\251y\205\000\207\201\356%vi\007\273\357\\\341\303\375\0215\232\353\306\n\241\332\333\320c\370\344e\302\265\013\347@\2237\216C\314\030\260*M\314\341\263\213\003S\226D\220\210\214`0\2708(pgO7\225\022\370S.\240D\272\036\356\251\256'\260~x\037t\005\224V\227\211\343tC\356\232\226\241Y\245\315\330N\237\262^\037\024&\331\201\340\325\243Y=\035s\3510b\206vz\2624 \244\024\005<\315\375\307\270\276\3274\255\235bU\n\273R7<\345[\007F\004<\234OE=yw\310\201\217#\307x\303\245mnls-B\204 \241\007O\216\375\311\n}\300J\367a\txh\325\013\270\010`\t\032\000D\003\200<\020\201\343\300\231q\334>u\337\251\320/\337\252\241\215i!\265V\310\003\346\276\2032\233\374\304oh\377\216\014R\203\020{e]\313\272\201ar\370N\255\362\350\236\331\240\2211{@ \225\216\003\267b\325<X\325\031\266v\325\317\031\373$\223\025\274AP\r\244\371d\026\032(-\340'C\243\016M\025\254!\020\260\016\023\300\314a\000\247\207\002g!U\373\214\350~\024\001\250\221\317\370\010\356\223h\004\306A\253\243\016\254\212\313\265y`\307*\327\246\271X\325?\323\037\347\246fo&\333\3110\335N\243,\312\207\343\355\361\240\230\271\2364\223Wi3}\235\275\316_\215\233\343\366\361\314\325\230V\233\355\342\374\313\365d\335\030\037\321\324\245\357\212\271\345x\220L\027s\227\343\331x;V\311Z\322*\346\256\306\030\314Zz5\325Y\243X^M\347\213\345\233\t>\236\371\356\260y\370:n\307\375\244\223\316\246\355\264\223]\314\247\363y\350\353\353\251\331e\210\032&\355\004\0273W\300\247\233\264\022\250\326\314\327\362\347\343\265\361\037G\177\274\177\376a{\367\303\356^1\323\310\027\362\207\343\205\361\372\321\372\373\207\037\332;\037vvK\317\315/m~\022\376\361\322\324\354\267\207\263\207{\361j\334(.\316\035n\306W\240\364\240\034b/YM\032\305\345\305\370\021\030\367\0227]L[\305\222i\310M\256$8\031\244_\245\367\240\361\351l>\273\235\355\344\027\362\325\274\221o\344\203b\251\034\373N\242""\r<)N\0258lg2\237\317o\347;\343\013\343\325b\351:\24449\246\313\264\313q\230<\205\201W\020dm\244Om\320j\261r=yh\035n\254\246\013\220l;\225\331b\326\202j\323\371\225\2743\376f,\217\026\217ZG\355\342\306\355\364Av\001\352\264\263n\3764\307&b>\275\235\356\331-\002\303o\344r\2748n\215w\217\026\216\032\305\312-;\300\203l\272\0002\032\000\374%\003<\003A@\307\006\370\277\223n\33224\177\021\343/l~\27485{\013\310\375\366\322\177ay-\271\226\256\002h\370\234\t\3029\276\\\n\253],\335Lz0\346\340\3248\006l\242D\246+\331\002Hh\345\332\361\322\367\311.\200\361([\313~\317\2339\204|\237\274\266*\006\200\213\245\033I\313d+\t\200\304Kq+\336IfA\263\215\364\367\254\231\275\002\222Z\205\025\340^\274\026[s=n\374\365/\326l}\314";
     PyObject *data = __Pyx_DecompressString(cstring, 1660, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
@@ -22932,7 +22933,7 @@ const char* const cstring = "x\332}U=s\3338\032\216s\366]6\233\"\376H\354L\262Y\
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
     #else /* compression: none (2929 bytes) */
-const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arraymandelbrotCython.pyxno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object><strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.ASCIICEllipsis__Pyx_PyDict_NextRefSequenceView.MemoryViewZabcabsDZabsZallocate_bufferasarrayasyncio.coroutinesbasecc_imagc_real__class____class_getitem__cline_in_tracebackcomplex128compute_juliacompute_mandelbrotcountdZ__dict__distdtypedtype_is_objectdxdyencodeenumerateerrorescapedflagsfloat64formatfortran__func____getstate__heighthorizonhorizon2horizon_valiidimag_gridimage__import__indexint32_is_coroutineitemsitemsizeiterj__main__mandelbrotCythonmandelbrot_dzmax_itermemviewmode__module__name__name__ndim__new__npnunumpyobjonesoutputpackpop__pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname__real_grid__reduce____reduce_cython____reduce_ex__register__set_name__setdefault__setstate""____setstate_cython__shapesizesqrtstartstepstopstruct__test__uint8unpackupdatevalueswidthxxmaxxminyymaxyminzAbsz_imagz_imag2z_realz_real2zeros\200\001\360\n\000\005\036\230R\230v\240R\240x\250x\260v\270R\270q\330\004\033\2302\230V\2402\240X\250X\260V\2702\270Q\340\004\026\220e\2302\230V\2402\240Q\330\004\026\220e\2302\230V\2402\240Q\330\004\033\2308\2402\240Q\360\n\000\n\013\330\014\027\220q\230\001\330\014\020\220\005\220R\220s\230\"\230A\330\014\026\220a\220s\230'\240\026\240t\2501\330\027!\240\021\330\027\036\230a\340\004\013\2102\210X\220Q\220h\230b\240\005\240Q\240b\250\010\260\001\260\021\200\001\360\006\000\005\027\220a\220v\230Q\230a\330\004\025\220Q\220f\230A\230Q\330\0042\260\"\260F\270\"\270H\300H\310F\320RT\320TU\330\0041\260\022\2606\270\022\2708\3008\3106\320QS\320ST\330\0042\260\"\260E\270\022\2708\3008\3106\320QS\320ST\330\0042\260\"\260F\270\"\270H\300H\310F\320RT\320TU\360\n\000\005\t\210\005\210U\220!\2201\330\010\014\210E\220\025\220a\220q\330\014\020\220\005\220U\230!\2301\330\020\023\2207\230!\2303\230c\240\023\240A\330\024\025\220Q\220c\230\025\230a\230q\240\003\2403\240b\250\001\250\021\250#\250S\260\002\260!\2601\260C\260q\330\024\026\220a\220s\230%\230t\2402\240Q\240a\240s\250#\250R\250r\260\021\260#\260S\270\002\270!\330\024\033\2303\230a\230q\240\001\240\023\240A\330\024\027\220u\230B\230a\330\030 \240\003\2401\240B\240a\240s\250!\330\030\033\2306\240\023\240A\330\034!\240\022\2402\240R\240r\250\023\250A\250S\260\001\260\025\260b\270\007\270r\300\023\300A\300Q\330\034#\2405\250\002\250#\250Q\250f\260B\260a\330\034!\240\021\240#\240U\250#\250Q\250d\260\"\260C\260r\270\023\270A\270T\300\022\3001\330\030\037\230q\240\003\2405\250\001\330\004\013\2101\200\001\360\n\000\005\027\220i\230v\240Q\240a\330\004\025\220Y\230f\240A\240Q\330\0041\260\022\2606\270\022\2708\3008\3106\320QS\320ST\330\0041\260\022\2606\270\022\2708\3008\3106\320QS\320ST\360\010\000\005\037\230a\340\t\n\330\010\014\210E\220\025\220a\220q\330\014\020\220\005\220U\230!\2301""\330\020\031\230\031\240!\2403\240a\330\020\031\230\031\240!\2403\240a\330\020\027\220q\340\020\026\220e\2302\230Q\330\024\036\230g\240R\240q\330\024\036\230g\240R\240q\340\024\027\220x\230r\240\030\250\022\2501\330\030\031\340\024\035\230T\240\022\2407\250\"\250G\2602\260Q\330\024\035\230X\240R\240x\250r\260\021\330\024\034\230A\340\020\026\220a\220s\230%\230q\340\020\024\220A\220S\230\005\230V\2401\240G\2502\250V\2601\260A\330\004\013\2102\210U\220\"\220A\330\004\013\2108\2201O";
+const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.arrayIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arraymandelbrotCython.pyxno default __reduce__ due to non-trivial __cinit__numpy.core.multiarray failed to importnumpy.core.umath failed to import object><strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.ASCIICEllipsis__Pyx_PyDict_NextRefSequenceView.MemoryViewZabcabsDZabsZallocate_bufferasarrayasyncio.coroutinesbasecc_imagc_real__class____class_getitem__cline_in_tracebackcomplex128compute_juliacompute_mandelbrotcountdZ__dict__distdtypedtype_is_objectdxdyencodeenumerateerrorescapedflagsfloat64formatfortran__func____getstate__heighthorizonhorizon2horizon_valiidimag_gridimage__import__indexint32_is_coroutineitemsitemsizeiterj__main__mandelbrotCythonmandelbrot_dzmax_itermemviewmode__module__name__name__ndim__new__npnunumpyobjonesoutputpackpop__pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname__real_grid__reduce____reduce_cython____reduce_ex__register__set_name__setdefault__setstate""____setstate_cython__shapesizesqrtstartstepstopstruct__test__uint8unpackupdatevalueswidthxxmaxxminyymaxyminzAbsz_imagz_imag2z_realz_real2zeros\200\001\360\014\000\005\036\230R\230v\240R\240x\250x\260v\270R\270q\330\004\033\2302\230V\2402\240X\250X\260V\2702\270Q\340\004\026\220e\2302\230V\2402\240Q\330\004\026\220e\2302\230V\2402\240Q\330\004\033\2308\2402\240Q\360 \000\n\013\330\014\027\220q\230\001\330\014\020\220\005\220R\220s\230\"\230A\330\014\026\220a\220s\230'\240\026\240t\2501\330\027!\240\021\330\027\036\230a\340\004\013\2102\210X\220Q\220h\230b\240\005\240Q\240b\250\010\260\001\260\021\200\001\360\006\000\005\027\220a\220v\230Q\230a\330\004\025\220Q\220f\230A\230Q\330\0042\260\"\260F\270\"\270H\300H\310F\320RT\320TU\330\0041\260\022\2606\270\022\2708\3008\3106\320QS\320ST\330\0042\260\"\260E\270\022\2708\3008\3106\320QS\320ST\330\0042\260\"\260F\270\"\270H\300H\310F\320RT\320TU\360\n\000\005\t\210\005\210U\220!\2201\330\010\014\210E\220\025\220a\220q\330\014\020\220\005\220U\230!\2301\330\020\023\2207\230!\2303\230c\240\023\240A\330\024\025\220Q\220c\230\025\230a\230q\240\003\2403\240b\250\001\250\021\250#\250S\260\002\260!\2601\260C\260q\330\024\026\220a\220s\230%\230t\2402\240Q\240a\240s\250#\250R\250r\260\021\260#\260S\270\002\270!\330\024\033\2303\230a\230q\240\001\240\023\240A\330\024\027\220u\230B\230a\330\030 \240\003\2401\240B\240a\240s\250!\330\030\033\2306\240\023\240A\330\034!\240\022\2402\240R\240r\250\023\250A\250S\260\001\260\025\260b\270\007\270r\300\023\300A\300Q\330\034#\2405\250\002\250#\250Q\250f\260B\260a\330\034!\240\021\240#\240U\250#\250Q\250d\260\"\260C\260r\270\023\270A\270T\300\022\3001\330\030\037\230q\240\003\2405\250\001\330\004\013\2101\200\001\360\n\000\005\027\220i\230v\240Q\240a\330\004\025\220Y\230f\240A\240Q\330\0041\260\022\2606\270\022\2708\3008\3106\320QS\320ST\330\0041\260\022\2606\270\022\2708\3008\3106\320QS\320ST\360\010\000\005\037\230a\340\t\n\330\010\014\210E\220\025\220a\220q\330\014\020\220\005\220U\230!\2301""\330\020\031\230\031\240!\2403\240a\330\020\031\230\031\240!\2403\240a\330\020\027\220q\340\020\026\220e\2302\230Q\330\024\036\230g\240R\240q\330\024\036\230g\240R\240q\340\024\027\220x\230r\240\030\250\022\2501\330\030\031\340\024\035\230T\240\022\2407\250\"\250G\2602\260Q\330\024\035\230X\240R\240x\250r\260\021\330\024\034\230A\340\020\026\220a\220s\230%\230q\340\020\024\220A\220S\230\005\230V\2401\240G\2502\250V\2601\260A\330\004\013\2102\210U\220\"\220A\330\004\013\2108\2201O";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
@@ -23046,12 +23047,12 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
     __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_mandelbrotCython_pyx, __pyx_mstate->__pyx_n_u_compute_mandelbrot, __pyx_mstate->__pyx_kp_b_iso88591_RvRxxvRq_2V2XXV2Q_e2V2Q_e2V2Q_8, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {6, 0, 0, 18, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 154};
+    const __Pyx_PyCode_New_function_description descr = {6, 0, 0, 18, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 166};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_real_grid, __pyx_mstate->__pyx_n_u_imag_grid, __pyx_mstate->__pyx_n_u_c_real, __pyx_mstate->__pyx_n_u_c_imag, __pyx_mstate->__pyx_n_u_max_iter, __pyx_mstate->__pyx_n_u_horizon, __pyx_mstate->__pyx_n_u_height, __pyx_mstate->__pyx_n_u_width, __pyx_mstate->__pyx_n_u_output, __pyx_mstate->__pyx_n_u_zAbs, __pyx_mstate->__pyx_n_u_i, __pyx_mstate->__pyx_n_u_j, __pyx_mstate->__pyx_n_u_iter, __pyx_mstate->__pyx_n_u_z_real, __pyx_mstate->__pyx_n_u_z_imag, __pyx_mstate->__pyx_n_u_z_real2, __pyx_mstate->__pyx_n_u_z_imag2, __pyx_mstate->__pyx_n_u_horizon_val};
     __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_mandelbrotCython_pyx, __pyx_mstate->__pyx_n_u_compute_julia, __pyx_mstate->__pyx_kp_b_iso88591_ivQa_YfAQ_1_6_886QSST_1_6_886QS, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 15, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 198};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 15, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 210};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_C, __pyx_mstate->__pyx_n_u_max_iter, __pyx_mstate->__pyx_n_u_height, __pyx_mstate->__pyx_n_u_width, __pyx_mstate->__pyx_n_u_image, __pyx_mstate->__pyx_n_u_Z, __pyx_mstate->__pyx_n_u_dZ, __pyx_mstate->__pyx_n_u_escaped, __pyx_mstate->__pyx_n_u_i, __pyx_mstate->__pyx_n_u_x, __pyx_mstate->__pyx_n_u_y, __pyx_mstate->__pyx_n_u_absZ, __pyx_mstate->__pyx_n_u_absDZ, __pyx_mstate->__pyx_n_u_nu, __pyx_mstate->__pyx_n_u_dist};
     __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_mandelbrotCython_pyx, __pyx_mstate->__pyx_n_u_mandelbrot_dz, __pyx_mstate->__pyx_kp_b_iso88591_avQa_QfAQ_2_F_HHFRTTU_1_6_886QS, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
