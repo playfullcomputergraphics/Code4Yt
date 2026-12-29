@@ -14,6 +14,7 @@ Run with: python main.py [matplotlib|pyqtgraph]
   card and draw with VisPy or Taichi's own window. This could take you to much larger particle counts.
 - 3D or species that change: add a third dimension, or let particles switch type 
   depending on their neighbors, which can give something like growth and reproduction.
+
 """
 import sys, time, hashlib
 
@@ -38,16 +39,15 @@ from matplotlib.colors import to_hex
 TIMEOUT = 16
 N_TYPES = 5
 
-PALETTE = ["#ff5555", "#50fa7b", "#62a8ff", "#f1fa8c", "#ff79c6"]
 CONTOUR_LEVEL = 3.0  # outline areas this many times denser than average
 
-INTERACTION_RANGE_VALUES = [ 0.15, 0.1, 0.15, 0.2, 0.3]
-MARKERSIZE_VALUES = [ 5., 1., 2., 3., 5., 10, 15, 20]
-FORCE_VALUES = [ 1, 0.1, 0.3, 1, 2, 3, 5]
-BETA_VALUES = [ 0.15, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5]
+INTERACTION_RANGE_VALUES = [ 0.15, 0.1, 0.15, 0.2, 0.25, 0.3]
+MARKERSIZE_VALUES = [ 1., 0.5, 1., 2., 3., 5., 10, 15, 20]
+FORCE_VALUES = [ 1, 0.1, 0.2, 0.3, 0.4, 0.5, 1, 2, 3]
+BETA_VALUES = [ 0.15, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1.]
 FRICTION_VALUES = [ 20, 2, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80]
 DT_VALUES = [ 0.2, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]
-INITIAL_POP_VALUES = [ 10000, 500, 1000, 2000, 3000, 5000, 10000, 20000]
+INITIAL_POP_VALUES = [ 10000, 500, 1000, 2000, 3000, 5000, 10000, 15000, 20000]
 LINEWIDTH_VALUES = [ 0.5, 0.7, 1., 1.5, 2., 3., 4., 5.]
 
 METADATA_MEMBERS = [
@@ -62,7 +62,7 @@ class MainWindow( QMainWindow):
         self.setWindowTitle(f"Particle Life ({shell_name})")
         self.name = "PLMainWindow"
         self.setDefaults()
-        self.engine = Engine( self, n_types=len(PALETTE))
+        self.engine = Engine( self, n_types=len( self.palette))
         self.viewer = SHELLS[shell_name]( parent = self, app = app)
         self.viewer.fig.set_facecolor( self.BGColor)
         
@@ -78,6 +78,7 @@ class MainWindow( QMainWindow):
 
     def setDefaults( self):
         self.numba = True
+        self.palette = ["#ff5555", "#50fa7b", "#62a8ff", "#f1fa8c", "#ff79c6"]
         self.markerSize = MARKERSIZE_VALUES[0]
         self.force = FORCE_VALUES[0]
         self.friction = FRICTION_VALUES[0]
@@ -368,17 +369,8 @@ class MainWindow( QMainWindow):
             self.matrixTable.horizontalHeader().height() + 2*self.matrixTable.frameWidth()
 
         self.matrixTable.setFixedSize(w + 15, h + 10)
-        
-        for i, color in enumerate(PALETTE):
-            for set_header in (self.matrixTable.setHorizontalHeaderItem,
-                               self.matrixTable.setVerticalHeaderItem):
-                item = QTableWidgetItem(f"S{i}")
-                item.setBackground(QColor(color))
-                item.setForeground(QColor("black"))
-                set_header(i, item)
 
-        #self.matrixTable.setHorizontalHeaderLabels(["S0", "S1", "S2", "S3", "S4"])
-        #self.matrixTable.setVerticalHeaderLabels(["S0", "S1", "S2", "S3", "S4"])
+        self.updateTableColor()
 
         for r in range(5):
             for c in range(5):
@@ -458,6 +450,16 @@ class MainWindow( QMainWindow):
         
         return 
 
+    def updateTableColor( self):
+
+        for i, color in enumerate(self.palette):
+            for set_header in (self.matrixTable.setHorizontalHeaderItem,
+                               self.matrixTable.setVerticalHeaderItem):
+                item = QTableWidgetItem(f"S{i}")
+                item.setBackground(QColor(color))
+                item.setForeground(QColor("black"))
+                set_header(i, item)
+
     def updateGUI( self):
 
         self.betaCombo.setCurrentIndex( 
@@ -492,11 +494,11 @@ class MainWindow( QMainWindow):
 
     def mkColorCb( self, i):
         def f():
-            global PALETTE
             self.colorMapName =  i
             cmap = colormaps[ self.colorMapName]
-            PALETTE = [to_hex(cmap(x)) for x in np.linspace(0.2, 0.85, N_TYPES)]
-            self.viewer.set_colors([PALETTE[t] for t in self.engine.types])
+            self.palette = [to_hex(cmap(x)) for x in np.linspace(0.2, 0.85, N_TYPES)]
+            self.viewer.set_colors([self.palette[t] for t in self.engine.types])
+            self.updateTableColor()
             return 
         return f
 
@@ -619,13 +621,13 @@ class MainWindow( QMainWindow):
     
     def cb_reset(self):
         self.engine.reset()
-        self.viewer.set_colors([PALETTE[t] for t in self.engine.types])
+        self.viewer.set_colors([self.palette[t] for t in self.engine.types])
         self.display()
 
     def display(self):
         if self.contourCb.isChecked(): 
             density = self.engine.density()
-            self.viewer.update_contours(density, PALETTE, CONTOUR_LEVEL)
+            self.viewer.update_contours(density, self.palette, CONTOUR_LEVEL)
 
         self.viewer.update_positions(self.engine.positions)
 
@@ -645,7 +647,7 @@ class MainWindow( QMainWindow):
         startTime = time.time()
         self.display()
         t2 = time.time() - startTime
-        if self.frameCounter % 10 == 0: 
+        if self.frameCounter % 100 == 0: 
             self.infoLbl.setText( "frameCounter %d calc %8.5f, display %8.5f" % 
                                   ( self.frameCounter, t1, t2))
 
