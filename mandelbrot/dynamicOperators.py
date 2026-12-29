@@ -86,7 +86,8 @@ DynOp_Attrs = METADATA_MEMBERS + \
       'switchPb', 'modeOperation', 'colorPars', 'lastReadLbl',
       'redisplayAction', 'clearScreenAction', 'geometryAction',
       'vLayout', 'icon', 'colorContainer', 'colorLayout',
-      'lastFileRead', 'version', 
+      'lastFileRead', 'version', 'dpi', 'screenWidthIn', 'screenHeightIn',
+      'figsizeC', 'figSizeMain', 'figSizeJ', 'figSize3D', 
       'operatorFunction', 
      ]
 
@@ -164,15 +165,9 @@ class operatorWidget( QMainWindow):
                                                   app = self.app, 
                                                   title = "DynOp", 
                                                   colorPars = self.colorPars)
-            self.screen = self.app.primaryScreen()
-            temp = int( self.screen.size().height()*0.85)
-            self.figSizeLarge = ( temp, temp)
-            self.figSizeBig = ( int( temp*0.8), int( temp*0.8))
-            self.figSizeMedium = ( int( temp*0.55), int( temp*0.55))
-            self.figSizeSmall = ( int( temp*0.4), int( temp*0.4))
-            self.figSize = self.figSizeMedium
-            #self.viewerMain.resize( self.figSize[0], self.figSize[1])
-            self.viewerMain.setGeometry( 50, 50, self.figSize[0], self.figSize[1])
+            utils.findFigSizes( self) 
+
+            self.viewerMain.setGeometry( 50, 50, self.figSizeMain[0], self.figSizeMain[1])
             self.viewerMain.setWindowFlags(Qt.Window)
             self.viewerMain.show()
             self.colorWidget = colorWidget.colorWidget( self.app, self,
@@ -194,7 +189,7 @@ class operatorWidget( QMainWindow):
             self.figSizeBig = None
             self.figSizeMedium = None
             self.figSizeSmall = None
-            self.figSize = None
+            self.figSizeMain = None
 
             
         if self.mode == 'standalone':
@@ -1263,6 +1258,12 @@ class operatorWidget( QMainWindow):
     """
 
     def cb_iterSlider( self, i):
+        """
+        Executed, if the arrow key or the mouse release changes the slider
+        """
+        if self.sliderBusy: 
+            print( "+++dynOp: cb_iterSlider, busy - return") 
+            return 
         self.iterationsMax = i
         self.forever = "False"
         self.foreverCb.setChecked( self.forever == "True")
@@ -1270,25 +1271,24 @@ class operatorWidget( QMainWindow):
         return
     def cb_iterSliderArrow( self, i):
         if self.sliderBusy:
-            return 
-        self.sliderBusy = True
+            print( "+++dynOp: cb_iterSliderArrow, busy") 
+            return
         self.iterationsMax = i
         self.forever = "False"
         self.foreverCb.setChecked( self.forever == "True")
-        #self.iterationsMaxSliderLbl.setText( "IterationsMax: %d" % self.iterationsMax)
-        #self.makeOperatorFunction()
-        #if self.repeatPtr is not None:
-        #    self.repeatPtr()
-        #self.sliderBusy = False
+        self.sliderBusy = True
+        if self.repeatPtr is not None:
+            self.repeatPtr()
+        self.sliderBusy = False
         return
     def cb_iterSliderReleased( self):
         if self.sliderBusy:
-            return 
-        #self.sliderBusy = True
-        #self.makeOperatorFunction()
-        #if self.repeatPtr is not None:
-        #    self.repeatPtr()
-        #self.sliderBusy = False
+            print( "+++dynOp: cb_iterSliderReleased, busy") 
+            return
+        self.sliderBusy = True
+        if self.repeatPtr is not None:
+            self.repeatPtr()
+        self.sliderBusy = False
         return
     
     def cb_showDiff( self, i):
@@ -1388,6 +1388,8 @@ class operatorWidget( QMainWindow):
         self.operatorName = OPERATOR_VALUES[i]
         self.enableWidgets()
         self.makeOperatorFunction()
+        if self.repeatPtr is not None:
+            self.repeatPtr()
         return 
 
     def cb_scaleDuDvCombo( self, i):
@@ -1418,19 +1420,25 @@ class operatorWidget( QMainWindow):
         self.sigmaSliderLbl.setText( "Sigma: %g" % self.sigma)
         return
     def cb_sigmaSliderReleased( self):
-        self.makeOperatorFunction()
-        #self.parent.filterMandelbrotSet()
-        #self.parent.showMandelbrotSet()
+
+        if self.arrowSliderBusy:
+            return 
+
+        self.arrowSliderBusy = True
+        if self.repeatPtr is not None:
+            self.repeatPtr()
+        self.arrowSliderBusy = False
+        
         return
+
     def cb_sigmaSliderArrow( self, i):
         if self.arrowSliderBusy:
             return 
         self.sigma = float(i)/10.
         self.sigmaSliderLbl.setText( "Sigma: %g" % self.sigma)
         self.arrowSliderBusy = True
-        self.makeOperatorFunction()
-        #self.parent.filterMandelbrotSet()
-        #self.parent.showMandelbrotSet()
+        if self.repeatPtr is not None:
+            self.repeatPtr()
         self.arrowSliderBusy = False
         return
 
@@ -1452,6 +1460,8 @@ class operatorWidget( QMainWindow):
         return
     def cb_alphaSliderReleased( self):
         self.makeOperatorFunction()
+        if self.repeatPtr is not None:
+            self.repeatPtr()
         #self.parent.filterMandelbrotSet()
         #self.parent.showMandelbrotSet()
         return
@@ -1507,15 +1517,15 @@ class operatorWidget( QMainWindow):
     def cb_sizeDynOpCombo( self, i):
         self.sizeDynOp = utils.SIZE_VALUES[i]
         if self.sizeDynOp == 'Small': 
-            self.figSize = self.figSizeSmall
+            self.figSizeMain = self.figSizeSmall
         elif self.sizeDynOp == 'Medium': 
-            self.figSize = self.figSizeMedium
+            self.figSizeMain = self.figSizeMedium
         elif self.sizeDynOp == 'Big': 
-            self.figSize = self.figSizeBig
+            self.figSizeMain = self.figSizeBig
         else:
-            self.figSize = self.figSizeLarge
+            self.figSizeMain = self.figSizeLarge
 
-        self.viewerMain.resize( int( self.figSize[0]), int( self.figSize[1]))
+        self.viewerMain.resize( int( self.figSizeMain[0]), int( self.figSizeMain[1]))
         
         return
     
@@ -1671,6 +1681,8 @@ class operatorWidget( QMainWindow):
         self.presetName = sorted(utils.PRESET_SS_VALUES.keys())[i]
         self.loadPreset( self.presetName) 
         self.makeOperatorFunction()
+        if self.repeatPtr is not None:
+            self.repeatPtr()
         return
 
     def cb_deleteOperator(self):
@@ -1869,7 +1881,7 @@ class operatorWidget( QMainWindow):
             self.switchPb.setText( "PG")
             self.viewerMain.showMPL()
 
-        self.viewerMain.setGeometry( 50, 50, self.figSize[0], self.figSize[1])
+        self.viewerMain.setGeometry( 50, 50, self.figSizeMain[0], self.figSizeMain[1])
         self.viewerMain.setWindowFlags(Qt.Window)
         self.viewerMain.show()
 

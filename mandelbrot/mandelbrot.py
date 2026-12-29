@@ -27,6 +27,7 @@ except:
     numbaOK = False
 import mandelbrotPlaces
 import dynamicOperators
+sys.path.append( "../lib")
 import colorWidget
 
 SPIRAL_VALUES = [ 1, -1, 0, 1, 2, 3, 4]
@@ -49,7 +50,7 @@ MBS_Attrs = METADATA_MEMBERS + \
     [ 'app', 'figSizeBig', 'figSizeMedium', 'figSizeSmall', 'figSizeLarge',
       'name', 'screen', 'screenWidthIn', 'screenHeightIn', 
       'geomM', 'geometryAction', 'version', 'DynOpPb', 
-      'figSizeM', 'figSizeJ', 'dpi', 'modeOperation', 'animationFactorCombo', 
+      'figSizeMain', 'figSizeJ', 'dpi', 'modeOperation', 'animationFactorCombo', 
       'maxIterMCombo', 'maxIterJCombo', 'animationFactor', 
       'busy', 'isRotating', 'updateGUIAction', 'redisplayAction', 
       'dataMandelbrotSet', 'dataJuliaSet', 'stopRequested', 'lastFileRead', 
@@ -93,7 +94,7 @@ class MBSMainWindow( QMainWindow):
         self.useMPL = useMPL
         self.fontSize = fontSize
         self.modeOperation = modeOperation # e.g. 'demo'
-        self.findFigSizes()
+        utils.findFigSizes( self)
 
         #
         # colorPars is a singleton passed to all modules that refer to color
@@ -121,8 +122,8 @@ class MBSMainWindow( QMainWindow):
         self.viewerSpiral.resize( 400, 400)
         self.viewerSpiral.setWindowFlags(Qt.Window)
 
-        #self.viewerMain.resize( self.figSizeM[0], self.figSizeM[1] )
-        self.viewerMain.setGeometry( 50, 50, self.figSizeM[0], self.figSizeM[1])
+        #self.viewerMain.resize( self.figSizeMain[0], self.figSizeMain[1] )
+        self.viewerMain.setGeometry( 50, 50, self.figSizeMain[0], self.figSizeMain[1])
         self.viewerMain.setWindowFlags(Qt.Window)
         self.viewerMain.show()
 
@@ -185,7 +186,7 @@ class MBSMainWindow( QMainWindow):
             #self.setFixedSize( 562, 664)
             self.setGeometry( 4930, 566, 800, 670)
             self.viewerMain.setGeometry( 3845, 530,
-                                         int( self.figSizeM[0]*0.6), int( self.figSizeM[1]*0.6))
+                                         int( self.figSizeMain[0]*0.6), int( self.figSizeMain[1]*0.6))
 
             self.operatorWidget.setGeometry(5149, 923, 580, 630)
             self.app.processEvents()
@@ -259,42 +260,9 @@ class MBSMainWindow( QMainWindow):
         if self.juliaMode != "Off": 
             self.viewerJS.updateImage( self.dataJuliaSet)
     
-    def findFigSizes( self): 
-
-        #screen = QDesktopWidget().screenGeometry(-1)
-        cm = 1/2.54  # centimeters in inches
-        self.screen = self.app.primaryScreen()
-        """
-        - 96 DPI → Windows baseline, what Qt reports as “physical”.
-        - 100 DPI → Matplotlib’s default assumption if you don’t override.
-        - 120 DPI → Windows scaling at 125%, common on HiDPI monitors.
-        """
-        dpi_x = self.screen.physicalDotsPerInchX() # 96
-        dpi_y = self.screen.physicalDotsPerInchY() # 96
-        self.dpi = utils.DPI
-        self.screenWidthIn  = self.screen.size().width()/dpi_x # just for informational purpose
-        self.screenHeightIn = self.screen.size().height()/dpi_y
-
-        #print( "findFigSizes: screen.width %d height %d dpi %d dpi_x %d dpi_y %d " %
-        #       ( self.screen.size().width(), self.screen.size().height(), self.dpi, dpi_x, dpi_y))
-        self.figSizeC = ( 15*cm, 18*cm)
-        if self.modeOperation.lower() == 'demo': 
-            self.figSizeC = ( 11*cm, 16*cm)
-
-        # width = utils.WIDTH_VALUES[0] # 1000
-        width = self.screen.size().height()*0.9 # because always want to have the same fig size
-        self.figSizeLarge = ( width, width)
-        self.figSizeBig = ( int( width*0.8), int( width*0.8))
-        self.figSizeMedium = ( int( width*0.6), int( width*0.6))
-        self.figSizeSmall = ( int( width*0.4), int( width*0.4))
-            
-        self.figSizeM = self.figSizeBig
-        self.figSizeJ = self.figSizeBig
-        self.figSize3D = self.figSizeBig
-        return 
-    
     def initMembers( self):
 
+        self.numba = "False"
         self.isAnimating = False
         
         self.scanMarker = None
@@ -385,6 +353,7 @@ class MBSMainWindow( QMainWindow):
         self.mandelbrotMode = utils.SIZE_VALUES[ 0]
         self.juliaMode = JULIA_MODE_VALUES[ 0]
         self.animationFactor = ANIMATIONFACTOR_VALUES[0]
+
         return
 
     #
@@ -1087,7 +1056,7 @@ class MBSMainWindow( QMainWindow):
         if self.modeOperation.lower() == 'demo': 
             self.setGeometry( 4930, 566, 800, 670)
             self.viewerMain.setGeometry( 3845, 530,
-                                         int( self.figSizeM[0]*0.6), int( self.figSizeM[1]*0.6))
+                                         int( self.figSizeMain[0]*0.6), int( self.figSizeMain[1]*0.6))
 
             self.operatorWidget.setGeometry(5149, 923, 580, 630)
             self.app.processEvents()
@@ -1773,15 +1742,15 @@ class MBSMainWindow( QMainWindow):
     def cb_mandelbrotModeCombo( self, i):
         self.mandelbrotMode = utils.SIZE_VALUES[i]
         if self.mandelbrotMode == 'Small': 
-            self.figSizeM = self.figSizeSmall
+            self.figSizeMain = self.figSizeSmall
         elif self.mandelbrotMode == 'Medium': 
-            self.figSizeM = self.figSizeMedium
+            self.figSizeMain = self.figSizeMedium
         elif self.mandelbrotMode == 'Big': 
-            self.figSizeM = self.figSizeBig
+            self.figSizeMain = self.figSizeBig
         else:
-            self.figSizeM = self.figSizeLarge
+            self.figSizeMain = self.figSizeLarge
 
-        self.viewerMain.resize( int( self.figSizeM[0]), int( self.figSizeM[1]))
+        self.viewerMain.resize( int( self.figSizeMain[0]), int( self.figSizeMain[1]))
         
         return
 

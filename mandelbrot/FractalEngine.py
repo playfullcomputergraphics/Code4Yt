@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 
 import numpy as np
-import time
+import time, sys
 from PyQt5.QtCore import *
 from PyQt5.QtGui import *
 from PyQt5.QtWidgets import *
 import pyqtgraph as pg
 import numexpr as ne
 import mandelbrotTiled
+sys.path.append( "../lib")
 import utils
 import threading
 import PGViewer
+try: 
+    import mandelbrotCython
+    cythonOK = True
+except: 
+    cythonOK = False
 
 LOG_HELPER = 0.001
 NROW = 5
@@ -34,7 +40,7 @@ class FractalEngine( QWidget):
         """
         calculates self.dataMandelbrotSet
         """
-        #print( "%s.calcMandelbrotSet" % self.name)
+        #print( "%s.calcMandelbrotSet, smooth %s" % (self.name, self.colorPars.smooth))
         
         if self.parent.widthM == 256:
             self.parent.vmax = CMAP_MAX - 1
@@ -89,7 +95,7 @@ class FractalEngine( QWidget):
             self.parent.progressLbl.show()
             self.parent.progressLbl.setText( "Progress: 0/%4d M" % (maxIter))
 
-        if self.parent.viewerMain.smooth == "DistEst": 
+        if self.colorPars.smooth == "DistEst": 
             horizon = 2**40
         else: 
             horizon = 4
@@ -132,7 +138,7 @@ class FractalEngine( QWidget):
         # smoothing algorithm from 
         # https://linas.org/art-gallery/escape/smooth.html
         #
-        if self.parent.viewerMain.smooth == "DistEst": 
+        if self.colorPars.smooth == "DistEst": 
             temp = np.log( abs(z))
             temp[ temp <= 0.] = LOG_HELPER
             escapeCount = np.nan_to_num( escapeCount + 1 - np.log2( temp) + log_horizon)
@@ -165,7 +171,7 @@ class FractalEngine( QWidget):
             return
         
         startTime = time.time()
-        if self.parent.viewerMain.smooth == "DistEst": 
+        if self.colorPars.smooth == "DistEst": 
             horizon = 2**40
         else: 
             horizon = 4
@@ -187,7 +193,7 @@ class FractalEngine( QWidget):
             self.parent.logWidget.append( "M: %5.3f s, Cython, not tiled, prange() %s" % 
                                    (( time.time()-startTime)))
 
-        if self.parent.viewerMain.smooth == "DistEst":
+        if self.colorPars.smooth == "DistEst":
             zAbs[ zAbs <= 0.] = LOG_HELPER
             temp = np.log( zAbs)
             temp[ temp <= 0.] = LOG_HELPER
@@ -198,6 +204,9 @@ class FractalEngine( QWidget):
         else:
             self.parent.dataMandelbrotSet = escapeCount
 
+        if self.parent.dataMandelbrotSet.shape[0] == 10:
+            print( "FractalEngine.calcMBSCython: M = %s" %  (repr( self.dataMandelbrotSet)))
+            
         self.MBSUpdated.emit( self.parent.dataMandelbrotSet)
             
         return 
@@ -578,7 +587,7 @@ class FractalEngine( QWidget):
             self.parent.logWidget.append( "calcScalar: smooth must be None")
             return
         
-        if self.parent.shaded == "True":
+        if self.colorPars.shaded == "True":
             self.parent.logWidget.append( "calcScalar: shaded must be False")
             return
 
@@ -618,10 +627,9 @@ class FractalEngine( QWidget):
                     self.parent.app.processEvents()
             cx = x[i]
             cy = y[j]
-            if self.parent.cardioidBulb == "True":
-                if self.inCardioid( cx, cy) or self.inBulb( cx, cy):
-                    self.parent.dataMandelbrotSet[ j, i] = self.parent.maxIterM
-                    continue
+            if self.inCardioid( cx, cy) or self.inBulb( cx, cy):
+                self.parent.dataMandelbrotSet[ j, i] = self.parent.maxIterM
+                continue
             zx = 0.0
             zy = 0.0
             count = 0
@@ -648,8 +656,8 @@ class FractalEngine( QWidget):
         self.parent.dataMandelbrotSet *= corr
                 
         if self.parent.debugSpeed == "True": 
-            self.parent.logWidget.append( "M: %5.3f s, Scalar, CardioidBulb %s" % 
-                                   (( time.time() - startTime), repr( self.parent.cardioidBulb))) 
+            self.parent.logWidget.append( "M: %5.3f s, Scalar" % 
+                                   (( time.time() - startTime))) 
         self.parent.progressLbl.setText( "Progress: %4d/%4d M" % ( i, width))
         self.parent.progressLbl.setStyleSheet("background-color:%s" % self.parent.backgroundColor)
         self.parent.progressLbl.hide()
@@ -759,7 +767,7 @@ class FractalEngine( QWidget):
         imag = np.linspace(im_min, im_max, self.widthJ)
         real_grid, imag_grid = np.meshgrid(real, imag)
 
-        if self.smooth == "DistEst": 
+        if self.colorPars.smooth == "DistEst": 
             horizon = 2**40
         else: 
             horizon = 4
@@ -777,7 +785,7 @@ class FractalEngine( QWidget):
         output = output.astype(np.float64)
         output *= utils.DATA_NORM/float( self.maxIterJ) 
 
-        if self.smooth == "DistEst": 
+        if self.colorPars.smooth == "DistEst": 
             temp = np.log( zAbs)
             temp[ temp <= 0.] = LOG_HELPER
             output = np.nan_to_num( output + 1 - np.log2( temp) + log_horizon) 

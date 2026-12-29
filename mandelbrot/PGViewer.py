@@ -159,7 +159,6 @@ class Viewer(QWidget):
         self.setLayout(layout)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
-
         self.setContentsMargins(0, 0, 0, 0)
         
         # --- Graphics area ---
@@ -842,6 +841,8 @@ class Viewer(QWidget):
     def updateImage(self, M):
 
         #print( "%s.updateImage, M %s" % ( self.name, repr( M.shape)))
+        if M.shape[0] == 10: 
+            print( "%s.updateImage, M %s" % ( self.name, repr( M)))
         #
         # the julia set might not exist
         #

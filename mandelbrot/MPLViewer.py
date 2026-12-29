@@ -18,11 +18,11 @@ from PIL import Image
 import matplotlib 
 matplotlib.use('Qt5Agg')
 import matplotlib.pyplot as plt
-import matplotlib.colors as colors
 from matplotlib.backend_bases import MouseButton
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
-
+sys.path.append( "../lib")
+import utils
 #
 # beware of typos, check whether a member is in the list of known members
 #
@@ -233,7 +233,7 @@ class Viewer(QWidget):
         self.ax.figure.canvas.draw_idle()            
         return
     
-    def rotateColorMapFunc( self, shiftIndex):
+    def rotateColorMapFuncObsolete( self, shiftIndex):
         #
         # rotate only the first 1023 colors, leaving black, the last one, in place
         #
@@ -244,12 +244,13 @@ class Viewer(QWidget):
         self.colorPars.colorMap = matplotlib.colors.ListedColormap( rotated_colors)
         return
 
-    def getNormFunc( self, M):
+    def getNormFuncObsolete( self, M):
 
         if self.colorPars.vmax <= self.colorPars.vmin:
             temp = QMessageBox()
             ret = temp.question(self,'',
-                                "getNormFunc: vmax %g <= vmin %g " % (self.colorPars.vmin, self.colorPars.vmax), 
+                                "getNormFunc: vmax %g <= vmin %g " %
+                                (self.colorPars.vmin, self.colorPars.vmax), 
                                 temp.Ok )
             return None
         #
@@ -259,7 +260,8 @@ class Viewer(QWidget):
             normFunc = utils.LinNorm( vmin=self.colorPars.vmin, vmax=self.colorPars.vmax, 
                                       clip = ( self.colorPars.clip == "True"))
         elif self.colorPars.norm == 'TwoSlopeNorm':
-            normFunc = colors.TwoSlopeNorm( self.colorPars.normPar, vmin=self.colorPars.vmin, vmax=self.colorPars.vmax)
+            normFunc = colors.TwoSlopeNorm(
+                self.colorPars.normPar, vmin=self.colorPars.vmin, vmax=self.colorPars.vmax)
 
         elif self.colorPars.norm == 'AsinhNorm':
             normFunc = colors.AsinhNorm( linear_width = self.colorPars.normPar, 
@@ -482,7 +484,7 @@ class Viewer(QWidget):
         #if self.cmapRotateSlider is not None: 
         #    self.cmapRotateSlider.setValue( rotateColorMapIndex)
 
-        self.rotateColorMapFunc( self.colorPars.rotateColorMapIndex)
+        utils.rotateColorMapFunc( self, self.colorPars.rotateColorMapIndex)
         
         if self.colorPars.band == "True": 
             colorsArr = self.colorPars.colorMap(np.linspace(0, 1, utils.CMAP_MAX))
@@ -513,7 +515,7 @@ class Viewer(QWidget):
         self.axDebugColoring[0].hist( flat_data, bins = 256, log = True) 
         self.axDebugColoring[0].set_title( "Escape Counts")
 
-        normFunc = self.getNormFunc( M)
+        normFunc = utils.getNormFunc( self, M)
         x = np.linspace(0, utils.DATA_NORM, utils.DATA_NORM)
         y = normFunc( x)
         self.axDebugColoring[1].clear()
